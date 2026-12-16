@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Prayagraj E-Marketing — Design Tokens & CSS Variables
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent Colors */
+  --color-primary: #287CE0;
+  --color-primary-dark: #155BB5;
+  --color-primary-light: #EAF3FF;
+  --color-orange: #FF8B42;
+  --color-pink: #F044A7;
+  --color-purple: #A747E8;
+
+  /* Semantic Aliases */
+  --primary-blue: var(--color-primary);
+  --dark-blue: var(--color-primary-dark);
+  --light-blue: var(--color-primary-light);
+
+  /* Surface & Text Colors */
+  --color-bg: #FFFFFF;
+  --color-bg-section: #F8FAFC;
+  --color-text: #202124;
+  --color-text-secondary: #777777;
+  --color-border: #EEEEEE;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #FF8B42, #F044A7, #A747E8);
+  --gradient-blue: linear-gradient(135deg, #287CE0, #7652E8);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+
+  /* Type Scale */
+  --fs-h1: clamp(2.125rem, 4vw, 3.25rem);
+  --fs-h2: clamp(1.625rem, 3vw, 2.375rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --fs-h4: 1.125rem;
+  --fs-body: 1rem;
+  --fs-btn: 0.9375rem;
+  --fs-nav: 0.9375rem;
+  --fs-label: 0.8125rem;
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Line Heights */
+  --lh-tight: 1.18;
+  --lh-snug: 1.3;
+  --lh-base: 1.65;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --container-padding: 2rem;
+  --section-padding-y: 5.5rem;
+  --card-padding: 1.75rem;
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Elevation & Shadows */
+  --shadow-sm: 0 4px 16px rgba(32, 33, 36, 0.05);
+  --shadow-md: 0 12px 32px rgba(32, 33, 36, 0.08);
+  --shadow-lg: 0 20px 48px rgba(40, 124, 224, 0.14);
+  --shadow-primary: 0 8px 22px rgba(40, 124, 224, 0.25);
+
+  /* Transitions */
+  --transition-fast: 0.18s ease;
+  --transition-base: 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Laptop (769px - 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 1.75rem;
+    --section-padding-y: 4.5rem;
+    --card-padding: 1.5rem;
+  }
+}
+
+/* Tablet (481px - 768px) */
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 1.25rem;
+    --section-padding-y: 3.5rem;
+    --card-padding: 1.375rem;
+  }
+}
+
+/* Mobile (320px - 480px) */
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 1rem;
+    --section-padding-y: 2.75rem;
+    --card-padding: 1.25rem;
+  }
+}

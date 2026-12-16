@@ -1,0 +1,115 @@
+/* ==========================================================================
+   TopBar Styles — Subtle Light Blue Contact & Social Strip
+   ========================================================================== */
+
+.topbar {
+  background-color: var(--color-primary-light);
+  border-bottom: 1px solid #DCE9FB;
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  min-height: 40px;
+  padding-block: 0.4rem;
+}
+
+.topbar__info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  min-width: 0;
+}
+
+.topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #334155;
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+.topbar__icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.topbar__divider {
+  width: 1px;
+  height: 13px;
+  background-color: #C7DBF7;
+}
+
+.topbar__socials {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.topbar__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background-color: #FFFFFF;
+  color: var(--color-primary-dark);
+  border: 1px solid #D8E6FB;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.topbar__social-link:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Tablet (<= 768px) */
+@media (max-width: 768px) {
+  .topbar {
+    font-size: 0.75rem;
+  }
+
+  .topbar__inner {
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .topbar__divider--location,
+  .topbar__item--location {
+    display: none;
+  }
+}
+
+/* Mobile (<= 480px) */
+@media (max-width: 480px) {
+  .topbar__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding-block: 0.45rem;
+  }
+
+  .topbar__info {
+    justify-content: center;
+    gap: 0.3rem 0.6rem;
+  }
+
+  .topbar__divider {
+    display: none;
+  }
+}

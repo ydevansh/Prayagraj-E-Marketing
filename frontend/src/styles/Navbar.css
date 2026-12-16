@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Navbar Styles — Sticky Clean White Agency Header & Mobile Navigation
+   ========================================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 4px 20px rgba(32, 33, 36, 0.04);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 74px;
+}
+
+/* Brand Logo */
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.navbar__logo-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--gradient-blue);
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: -0.03em;
+  box-shadow: 0 6px 16px rgba(40, 124, 224, 0.28);
+  flex-shrink: 0;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.navbar__logo-mark::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-primary);
+}
+
+.navbar__brand:hover .navbar__logo-mark {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(40, 124, 224, 0.34);
+}
+
+.navbar__brand-text {
+  font-size: 1.125rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.navbar__brand-lead {
+  color: var(--color-text);
+}
+
+.navbar__brand-accent {
+  color: var(--color-primary);
+}
+
+/* Desktop Navigation Links */
+.navbar__nav {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navbar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.78rem;
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.navbar__link:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.navbar__link--active {
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+  background-color: var(--color-primary-light);
+}
+
+.navbar__link--active::after {
+  content: '';
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+}
+
+/* Actions (CTA + Mobile Toggle) */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.navbar__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-full);
+  background: var(--gradient-blue);
+  color: #FFFFFF;
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: var(--shadow-primary);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    filter var(--transition-fast);
+}
+
+.navbar__cta svg {
+  transition: transform var(--transition-fast);
+}
+
+.navbar__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  filter: brightness(1.04);
+}
+
+.navbar__cta:hover svg {
+  transform: translateX(3px);
+}
+
+.navbar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.navbar__toggle:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  border-color: #C7DBF7;
+}
+
+/* Mobile Dropdown Menu */
+.navbar__mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 66px);
+  overflow-y: auto;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.navbar__mobile-inner {
+  padding-block: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.navbar__mobile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.navbar__mobile-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  border-left: 3px solid transparent;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.navbar__mobile-link:hover {
+  color: var(--color-primary);
+  background-color: var(--color-bg-section);
+}
+
+.navbar__mobile-link--active {
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+  background-color: var(--color-primary-light);
+  border-left-color: var(--color-primary);
+}
+
+.navbar__mobile-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--gradient-blue);
+  color: #FFFFFF;
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-primary);
+}
+
+/* Laptop / Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+  .navbar__nav {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: inline-flex;
+  }
+}
+
+/* Tablet & Small Screens (<= 640px) */
+@media (max-width: 640px) {
+  .navbar__inner {
+    min-height: 66px;
+    gap: 0.75rem;
+  }
+
+  .navbar__cta {
+    display: none;
+  }
+}
+
+/* Mobile (<= 480px) */
+@media (max-width: 480px) {
+  .navbar__logo-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 1.125rem;
+    border-radius: 10px;
+  }
+
+  .navbar__brand {
+    gap: 0.55rem;
+  }
+
+  .navbar__brand-text {
+    font-size: 0.98rem;
+  }
+}

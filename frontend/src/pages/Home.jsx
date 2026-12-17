@@ -1,7 +1,7 @@
 import HeroSection from '../components/HeroSection';
 import CategoriesSection from '../components/CategoriesSection';
 import WhyChooseUsSection from '../components/WhyChooseUsSection';
-import FeaturedBusinessesSection from '../components/FeaturedBusinessesSection';
+import SuccessStoriesSection from '../components/SuccessStoriesSection';
 
 function Home() {
   return (
@@ -9,7 +9,7 @@ function Home() {
       <HeroSection />
       <CategoriesSection />
       <WhyChooseUsSection />
-      <FeaturedBusinessesSection />
+      <SuccessStoriesSection />
     </>
   );
 }

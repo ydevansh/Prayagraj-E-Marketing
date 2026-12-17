@@ -4,18 +4,23 @@ import '../styles/WhyChooseUsSection.css';
 
 function WhyChooseUsSection() {
   return (
-    <section className="section why" aria-labelledby="why-choose-us-heading">
+    <section
+      className="section section-muted why"
+      aria-labelledby="why-choose-us-heading"
+    >
       <div className="container">
         <div className="why__header text-center fadeIn">
           <span className="eyebrow">
             <Award size={14} aria-hidden="true" />
-            <span>Our Advantage</span>
+            <span>Why Partner With Us</span>
           </span>
           <h2 id="why-choose-us-heading" className="section-heading">
-            Why <span className="gradient-text">Choose Us?</span>
+            Why Choose{' '}
+            <span className="gradient-text">Prayagraj E-Marketing?</span>
           </h2>
           <p className="why__subtitle">
-            We make discovering and connecting with trusted businesses easier.
+            We combine creative video production, targeted advertising, and
+            modern web design to help businesses win customers online.
           </p>
         </div>
 
@@ -23,10 +28,7 @@ function WhyChooseUsSection() {
           {whyChooseUsFeatures.map((feature) => {
             const IconComponent = feature.icon;
             return (
-              <article
-                key={feature.id}
-                className="card why-card hoverLift"
-              >
+              <article key={feature.id} className="card why-card hoverLift">
                 <div className="why-card__top">
                   <span
                     className={`why-card__icon why-card__icon--${feature.tone}`}

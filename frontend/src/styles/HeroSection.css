@@ -1,12 +1,12 @@
 /* ==========================================================================
-   HeroSection Styles — Clean White Agency Hero & Discovery Composition
+   HeroSection Styles — Digital Marketing Agency Hero & Studio Showcase
    ========================================================================== */
 
 .hero {
   position: relative;
   overflow-x: clip;
   background-color: var(--color-bg);
-  padding-block: clamp(3rem, 5.5vw, 5rem);
+  padding-block: clamp(3rem, 5.5vw, 5.25rem);
 }
 
 .hero__backdrop {
@@ -43,7 +43,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   align-items: center;
   gap: 3.25rem;
 }
@@ -61,150 +61,22 @@
 }
 
 .hero__title {
-  font-size: clamp(2.15rem, 3.9vw, 3.35rem);
+  font-size: clamp(2.15rem, 4vw, 3.4rem);
   font-weight: var(--fw-extrabold);
   line-height: 1.14;
   letter-spacing: -0.028em;
   color: var(--color-text);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.2rem;
   animation-delay: 0.04s;
 }
 
 .hero__description {
   max-width: 54ch;
-  font-size: 1.0625rem;
+  font-size: 1.09375rem;
   line-height: 1.65;
   color: var(--color-text-secondary);
-  margin-bottom: 1.85rem;
+  margin-bottom: 2rem;
   animation-delay: 0.08s;
-}
-
-/* Modern Search Bar */
-.hero__search {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.45rem 0.45rem 0.95rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
-  box-shadow: var(--shadow-md);
-  transition:
-    border-color var(--transition-base),
-    box-shadow var(--transition-base);
-  animation-delay: 0.12s;
-}
-
-.hero__search:focus-within {
-  border-color: var(--color-primary);
-  box-shadow: 0 14px 36px rgba(40, 124, 224, 0.14);
-}
-
-.hero__field {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.hero__field-icon {
-  color: var(--color-primary);
-  flex-shrink: 0;
-}
-
-.hero__input {
-  width: 100%;
-  min-width: 0;
-  padding-block: 0.72rem;
-  border: none;
-  outline: none;
-  background: transparent;
-  font-size: 0.9375rem;
-  font-weight: var(--fw-medium);
-  color: var(--color-text);
-}
-
-.hero__input::placeholder {
-  color: #94A3B8;
-  font-weight: var(--fw-regular);
-}
-
-.hero__input:focus-visible {
-  outline: none;
-}
-
-.hero__search-divider {
-  width: 1px;
-  height: 28px;
-  background-color: var(--color-border);
-  flex-shrink: 0;
-}
-
-.hero__search-btn {
-  padding: 0.88rem 1.45rem;
-  border-radius: 13px;
-  flex-shrink: 0;
-}
-
-/* Search Feedback Pill */
-.hero__search-feedback {
-  width: 100%;
-  margin-top: 0.75rem;
-  padding: 0.65rem 0.95rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  background-color: var(--color-primary-light);
-  border: 1px solid #CFE2FC;
-  border-radius: var(--radius-md);
-  font-size: 0.875rem;
-  color: var(--color-text);
-}
-
-.hero__search-feedback--warning {
-  background-color: #FFF7ED;
-  border-color: #FED7AA;
-  color: #9A3412;
-}
-
-.hero__search-feedback-body {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.85rem;
-}
-
-.hero__search-feedback-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-weight: var(--fw-semibold);
-  color: var(--color-primary);
-}
-
-.hero__search-feedback-link:hover {
-  color: var(--color-primary-dark);
-  text-decoration: underline;
-}
-
-.hero__search-clear {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-full);
-  color: var(--color-text-secondary);
-  flex-shrink: 0;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.hero__search-clear:hover {
-  background-color: rgba(32, 33, 36, 0.08);
-  color: var(--color-text);
 }
 
 /* CTA Buttons */
@@ -212,13 +84,12 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 1.5rem;
-  animation-delay: 0.16s;
+  gap: 0.95rem;
+  animation-delay: 0.12s;
 }
 
 .hero__cta-btn {
-  padding: 0.92rem 1.7rem;
+  padding: 0.98rem 1.8rem;
 }
 
 .hero__cta-btn svg {
@@ -229,52 +100,72 @@
   transform: translateX(2px);
 }
 
-/* Trust Indicators */
-.hero__trust {
+/* Quick WhatsApp & Agency Note */
+.hero__quick-enquiry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  margin-top: 1.15rem;
+  font-size: 0.875rem;
+  animation-delay: 0.16s;
+}
+
+.hero__whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: var(--fw-semibold);
+  color: #047857;
+}
+
+.hero__whatsapp-link:hover {
+  text-decoration: underline;
+}
+
+.hero__quick-sep {
+  color: #CBD5E1;
+}
+
+.hero__quick-note {
+  color: var(--color-text-secondary);
+}
+
+/* Core Pillars Strip */
+.hero__pillars {
   width: 100%;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.15rem 2rem;
-  margin-top: 2.1rem;
+  gap: 0.85rem 1.5rem;
+  margin-top: 2.15rem;
   padding-top: 1.65rem;
   border-top: 1px solid var(--color-border);
   animation-delay: 0.2s;
 }
 
-.hero__trust-item {
-  display: flex;
+.hero__pillar-item {
+  display: inline-flex;
   align-items: center;
-  gap: 0.72rem;
+  gap: 0.6rem;
 }
 
-.hero__trust-icon {
+.hero__pillar-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-md);
   background-color: var(--color-primary-light);
   color: var(--color-primary);
   flex-shrink: 0;
 }
 
-.hero__trust-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
-.hero__trust-value {
-  font-size: 1.0625rem;
-  font-weight: var(--fw-bold);
+.hero__pillar-label {
+  font-size: 0.875rem;
+  font-weight: var(--fw-semibold);
   color: var(--color-text);
-}
-
-.hero__trust-label {
-  font-size: 0.8125rem;
-  color: var(--color-text-secondary);
 }
 
 /* Right Visual Composition */
@@ -417,8 +308,7 @@
 .hero__row-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.28rem 0.6rem;
+  padding: 0.28rem 0.65rem;
   border-radius: var(--radius-full);
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
@@ -454,7 +344,6 @@
   display: block;
   height: 6px;
   border-radius: var(--radius-full);
-  background-color: var(--color-primary-light);
 }
 
 .hero__showcase-bars span:nth-child(1) {
@@ -545,21 +434,10 @@
     margin-inline: auto;
   }
 
-  .hero__search {
-    max-width: 720px;
-    text-align: left;
-  }
-
-  .hero__actions {
+  .hero__actions,
+  .hero__quick-enquiry,
+  .hero__pillars {
     justify-content: center;
-  }
-
-  .hero__trust {
-    justify-content: center;
-  }
-
-  .hero__trust-text {
-    text-align: left;
   }
 }
 
@@ -576,29 +454,6 @@
   .hero__description {
     font-size: 1rem;
     margin-bottom: 1.5rem;
-  }
-
-  .hero__search {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-    padding: 0.65rem;
-    border-radius: 16px;
-  }
-
-  .hero__field {
-    padding-inline: 0.45rem;
-  }
-
-  .hero__search-divider {
-    width: 100%;
-    height: 1px;
-  }
-
-  .hero__search-btn {
-    width: 100%;
-    margin-top: 0.35rem;
-    padding-block: 0.92rem;
   }
 
   .hero__visual-frame {
@@ -631,10 +486,13 @@
     width: 100%;
   }
 
-  .hero__trust {
-    justify-content: center;
-    gap: 0.95rem 1.35rem;
-    margin-top: 1.75rem;
+  .hero__quick-sep {
+    display: none;
+  }
+
+  .hero__pillars {
+    gap: 0.75rem 1.15rem;
+    margin-top: 1.65rem;
     padding-top: 1.35rem;
   }
 
@@ -647,10 +505,7 @@
     gap: 0.65rem;
   }
 
-  .hero__row-badge {
-    display: none;
-  }
-
+  .hero__row-badge,
   .hero__float-badge {
     display: none;
   }
@@ -667,9 +522,9 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__title,
   .hero__description,
-  .hero__search,
   .hero__actions,
-  .hero__trust,
+  .hero__quick-enquiry,
+  .hero__pillars,
   .hero__float-badge--bottom {
     animation-delay: 0s;
   }

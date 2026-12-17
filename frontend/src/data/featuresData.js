@@ -1,36 +1,39 @@
-import { BadgeCheck, Compass, PhoneCall, Star } from 'lucide-react';
+import { Layers, PhoneCall, Target, Video } from 'lucide-react';
 
 export const whyChooseUsFeatures = [
   {
-    id: 'verified-businesses',
+    id: 'creative-storytelling',
     number: '01',
-    title: 'Verified Businesses',
-    description: 'Discover businesses with verified information.',
-    icon: BadgeCheck,
-    tone: 'blue',
-  },
-  {
-    id: 'easy-discovery',
-    number: '02',
-    title: 'Easy Discovery',
+    title: 'Scroll-Stopping Reels & Visuals',
     description:
-      'Find relevant businesses quickly using smart search and categories.',
-    icon: Compass,
-    tone: 'indigo',
-  },
-  {
-    id: 'trusted-reviews',
-    number: '03',
-    title: 'Trusted Reviews',
-    description: 'Explore customer feedback and business ratings.',
-    icon: Star,
+      'High-retention video edits, modern ad creatives, and clean branding designed to grab attention on social feeds.',
+    icon: Video,
     tone: 'warm',
   },
   {
-    id: 'direct-connection',
+    id: 'lead-focused-campaigns',
+    number: '02',
+    title: 'Enquiry-Driven Ad Campaigns',
+    description:
+      'Targeted Instagram, Facebook, and Google Ads structured to turn local viewers into genuine customer leads.',
+    icon: Target,
+    tone: 'blue',
+  },
+  {
+    id: 'all-in-one-agency',
+    number: '03',
+    title: 'Complete Digital Stack',
+    description:
+      'Video editing, social media management, branding, and custom websites delivered cohesively under one roof.',
+    icon: Layers,
+    tone: 'indigo',
+  },
+  {
+    id: 'local-growth-partner',
     number: '04',
-    title: 'Direct Connection',
-    description: 'Connect with businesses through convenient contact options.',
+    title: 'Dedicated Growth Support',
+    description:
+      'Transparent communication, clear reporting, and strategies tailored to Prayagraj businesses and growing brands.',
     icon: PhoneCall,
     tone: 'purple',
   },

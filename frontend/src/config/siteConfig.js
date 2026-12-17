@@ -6,13 +6,15 @@ export const siteConfig = {
     name: 'Prayagraj E-Marketing',
     nameLead: 'Prayagraj',
     nameAccent: 'E-Marketing',
-    logoLetter: 'P',
+    tagline:
+      'Digital Marketing Agency helping businesses grow through Reels & Video Editing, Digital Ads, Websites, Social Media, and Branding.',
   },
   contact: {
-    // Placeholder values — do not commit personal or unverified details
+    // Placeholder values — replace with verified agency details
     email: 'email@example.com',
     phone: '+91 00000 00000',
     location: 'Prayagraj, Uttar Pradesh',
+    whatsappPlaceholder: true,
   },
   socials: [
     {
@@ -43,9 +45,9 @@ export const siteConfig = {
   navLinks: [
     { label: 'Home', path: '/', end: true },
     { label: 'Services', path: '/services' },
-    { label: 'Businesses', path: '/businesses' },
-    { label: 'About', path: '/about' },
     { label: 'Portfolio', path: '/portfolio' },
+    { label: 'Pricing', path: '/pricing' },
+    { label: 'About', path: '/about' },
     { label: 'Blog', path: '/blog' },
     { label: 'Contact', path: '/contact' },
   ],

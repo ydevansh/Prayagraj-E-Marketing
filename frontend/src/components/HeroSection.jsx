@@ -1,119 +1,65 @@
-import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Briefcase,
   CheckCircle2,
-  Compass,
-  LayoutGrid,
-  MapPin,
-  PlusCircle,
-  Search,
-  ShieldCheck,
+  Globe,
+  Megaphone,
+  MessageCircle,
+  Palette,
+  PhoneCall,
   Sparkles,
-  Star,
-  Store,
   TrendingUp,
-  Users,
-  X,
+  Video,
 } from 'lucide-react';
 import '../styles/HeroSection.css';
 
-// Demonstration statistics until live database metrics are connected
-const TRUST_STATS = [
+const AGENCY_PILLARS = [
   {
-    id: 'businesses',
-    value: '500+',
-    label: 'Listed Businesses',
-    icon: Store,
+    id: 'video',
+    label: 'Reels & Video Editing',
+    icon: Video,
   },
   {
-    id: 'categories',
-    value: '50+',
-    label: 'Categories',
-    icon: LayoutGrid,
+    id: 'ads',
+    label: 'Meta & Google Ads',
+    icon: Megaphone,
   },
   {
-    id: 'customers',
-    value: '1,000+',
-    label: 'Happy Customers',
-    icon: Users,
+    id: 'web',
+    label: 'Websites & Branding',
+    icon: Globe,
   },
 ];
 
-// Illustrative visual highlights for the hero showcase card
-const DISCOVERY_ITEMS = [
+// Illustrative agency capabilities shown in the hero studio showcase
+const STUDIO_HIGHLIGHTS = [
   {
-    id: 'local',
-    title: 'Local Retail & Shops',
-    subtitle: 'Verified neighborhood stores near you',
-    badge: '4.9',
-    badgeIcon: Star,
-    icon: Store,
-    tone: 'blue',
-  },
-  {
-    id: 'services',
-    title: 'Professional Services',
-    subtitle: 'Trusted experts, clinics & consultants',
-    badge: 'Verified',
-    badgeIcon: ShieldCheck,
-    icon: Briefcase,
+    id: 'reels',
+    title: 'Reels & Video Production',
+    subtitle: 'Engaging short-form reels & ad films for social reach',
+    badge: 'Video',
+    icon: Video,
     tone: 'gradient',
   },
   {
-    id: 'connect',
-    title: 'Direct Customer Connect',
-    subtitle: 'Fast inquiries & local business growth',
-    badge: 'Active',
-    badgeIcon: TrendingUp,
-    icon: Users,
+    id: 'advertising',
+    title: 'Performance Advertising',
+    subtitle: 'Instagram, Facebook & Google Ads targeted for enquiries',
+    badge: 'Ads',
+    icon: TrendingUp,
+    tone: 'blue',
+  },
+  {
+    id: 'web-brand',
+    title: 'Websites & Brand Identity',
+    subtitle: 'Modern business websites, logos & campaign creatives',
+    badge: 'Design',
+    icon: Palette,
     tone: 'indigo',
   },
 ];
 
 function HeroSection() {
-  const [query, setQuery] = useState('');
-  const [location, setLocation] = useState('');
-  const [searchResult, setSearchResult] = useState(null);
-  const queryInputRef = useRef(null);
-
-  const handleSearchSubmit = (event) => {
-    event.preventDefault();
-    const trimmedQuery = query.trim();
-    const trimmedLocation = location.trim();
-
-    if (!trimmedQuery && !trimmedLocation) {
-      setSearchResult({
-        type: 'empty',
-        message: 'Enter a business, service, or location to search.',
-      });
-      queryInputRef.current?.focus();
-      return;
-    }
-
-    setSearchResult({
-      type: 'submitted',
-      query: trimmedQuery,
-      location: trimmedLocation,
-    });
-  };
-
-  const handleClearSearch = () => {
-    setQuery('');
-    setLocation('');
-    setSearchResult(null);
-    queryInputRef.current?.focus();
-  };
-
-  const buildBusinessesUrl = () => {
-    const params = new URLSearchParams();
-    if (searchResult?.query) params.set('q', searchResult.query);
-    if (searchResult?.location) params.set('location', searchResult.location);
-    const qs = params.toString();
-    return qs ? `/businesses?${qs}` : '/businesses';
-  };
-
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="hero__backdrop" aria-hidden="true">
@@ -122,152 +68,64 @@ function HeroSection() {
       </div>
 
       <div className="container hero__grid">
-        {/* Left Column: Headline, Search, CTAs & Trust Indicators */}
+        {/* Left Column: Agency Headline, Value Prop, CTAs & Capabilities */}
         <div className="hero__content fadeIn">
           <span className="eyebrow hero__eyebrow">
             <Sparkles size={14} aria-hidden="true" />
-            <span>Prayagraj&apos;s Local Discovery Platform</span>
+            <span>Digital Marketing Agency • Prayagraj</span>
           </span>
 
           <h1 id="hero-heading" className="hero__title slideUp">
-            Discover the{' '}
-            <span className="gradient-text">Best Businesses &amp; Services</span>{' '}
-            Near You
+            Grow Your Business With{' '}
+            <span className="gradient-text">Powerful Digital Marketing</span>
           </h1>
 
           <p className="hero__description slideUp">
-            Find trusted businesses, explore professional services, and connect
-            with the right people for your needs.
+            From engaging reels and creative advertisements to professional
+            websites, we help your business build a powerful online presence.
           </p>
 
-          <form
-            className="hero__search slideUp"
-            onSubmit={handleSearchSubmit}
-            role="search"
-            aria-label="Search local businesses and services"
-          >
-            <div className="hero__field">
-              <Search
-                size={18}
-                className="hero__field-icon"
-                aria-hidden="true"
-              />
-              <input
-                ref={queryInputRef}
-                type="text"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="What are you looking for?"
-                aria-label="What are you looking for?"
-                className="hero__input"
-              />
-            </div>
-
-            <span className="hero__search-divider" aria-hidden="true" />
-
-            <div className="hero__field">
-              <MapPin
-                size={18}
-                className="hero__field-icon"
-                aria-hidden="true"
-              />
-              <input
-                type="text"
-                value={location}
-                onChange={(event) => setLocation(event.target.value)}
-                placeholder="Enter your location"
-                aria-label="Enter your location"
-                className="hero__input"
-              />
-            </div>
-
-            <button type="submit" className="primary-btn hero__search-btn">
-              <Search size={17} aria-hidden="true" />
-              <span>Search</span>
-            </button>
-          </form>
-
-          {searchResult && (
-            <div
-              className={`hero__search-feedback fadeIn ${
-                searchResult.type === 'empty'
-                  ? 'hero__search-feedback--warning'
-                  : ''
-              }`}
-              role="status"
-              aria-live="polite"
-            >
-              {searchResult.type === 'empty' ? (
-                <span>{searchResult.message}</span>
-              ) : (
-                <div className="hero__search-feedback-body">
-                  <span>
-                    Search preview ready
-                    {searchResult.query ? (
-                      <>
-                        {' '}
-                        for <strong>&ldquo;{searchResult.query}&rdquo;</strong>
-                      </>
-                    ) : null}
-                    {searchResult.location ? (
-                      <>
-                        {' '}
-                        in <strong>{searchResult.location}</strong>
-                      </>
-                    ) : null}
-                    .
-                  </span>
-                  <Link
-                    to={buildBusinessesUrl()}
-                    className="hero__search-feedback-link"
-                  >
-                    Open directory <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
-                </div>
-              )}
-
-              <button
-                type="button"
-                className="hero__search-clear"
-                onClick={handleClearSearch}
-                aria-label="Clear search"
-              >
-                <X size={15} aria-hidden="true" />
-              </button>
-            </div>
-          )}
-
           <div className="hero__actions slideUp">
-            <Link to="/businesses" className="primary-btn hero__cta-btn">
-              <span>Explore Businesses</span>
+            <a href="#services" className="primary-btn hero__cta-btn">
+              <span>Explore Our Services</span>
               <ArrowRight size={17} aria-hidden="true" />
-            </Link>
+            </a>
 
             <Link to="/contact" className="secondary-btn hero__cta-btn">
-              <PlusCircle size={17} aria-hidden="true" />
-              <span>List Your Business</span>
+              <PhoneCall size={17} aria-hidden="true" />
+              <span>Get Free Consultation</span>
             </Link>
           </div>
 
-          <ul className="hero__trust slideUp" aria-label="Platform highlights">
-            {TRUST_STATS.map((stat) => {
-              const StatIcon = stat.icon;
+          <div className="hero__quick-enquiry slideUp">
+            <Link to="/contact?intent=whatsapp" className="hero__whatsapp-link">
+              <MessageCircle size={15} aria-hidden="true" />
+              <span>Quick WhatsApp Enquiry</span>
+            </Link>
+            <span className="hero__quick-sep" aria-hidden="true">
+              •
+            </span>
+            <span className="hero__quick-note">
+              Tailored packages for startups &amp; local businesses
+            </span>
+          </div>
+
+          <ul className="hero__pillars slideUp" aria-label="Core agency focus">
+            {AGENCY_PILLARS.map((pillar) => {
+              const PillarIcon = pillar.icon;
               return (
-                <li key={stat.id} className="hero__trust-item">
-                  <span className="hero__trust-icon" aria-hidden="true">
-                    <StatIcon size={18} />
+                <li key={pillar.id} className="hero__pillar-item">
+                  <span className="hero__pillar-icon" aria-hidden="true">
+                    <PillarIcon size={17} />
                   </span>
-                  <div className="hero__trust-text">
-                    <strong className="hero__trust-value">{stat.value}</strong>
-                    <span className="hero__trust-label">{stat.label}</span>
-                  </div>
+                  <span className="hero__pillar-label">{pillar.label}</span>
                 </li>
               );
             })}
           </ul>
         </div>
 
-        {/* Right Column: Local Business & Service Discovery Visual Composition */}
+        {/* Right Column: Creative Agency Studio Visual Composition */}
         <div className="hero__visual fadeIn" aria-hidden="true">
           <div className="hero__visual-frame">
             <div className="hero__float-badge hero__float-badge--top float">
@@ -275,8 +133,8 @@ function HeroSection() {
                 <CheckCircle2 size={16} />
               </span>
               <div>
-                <span className="hero__float-title">Trusted Local Network</span>
-                <span className="hero__float-sub">Prayagraj &amp; Nearby</span>
+                <span className="hero__float-title">Full-Service Agency</span>
+                <span className="hero__float-sub">Video • Ads • Web</span>
               </div>
             </div>
 
@@ -285,24 +143,20 @@ function HeroSection() {
                 <div className="hero__showcase-title-group">
                   <span className="hero__showcase-dot" />
                   <span className="hero__showcase-heading">
-                    Local Discovery Hub
+                    Agency Growth Stack
                   </span>
                 </div>
                 <span className="hero__showcase-pill">
-                  <Compass size={14} />
-                  <span>Explore Nearby</span>
+                  <Sparkles size={13} />
+                  <span>Client-Focused</span>
                 </span>
               </div>
 
               <div className="hero__showcase-list">
-                {DISCOVERY_ITEMS.map((item) => {
+                {STUDIO_HIGHLIGHTS.map((item) => {
                   const ItemIcon = item.icon;
-                  const BadgeIcon = item.badgeIcon;
                   return (
-                    <div
-                      key={item.id}
-                      className="hero__showcase-row hoverLift"
-                    >
+                    <div key={item.id} className="hero__showcase-row hoverLift">
                       <span
                         className={`hero__row-icon hero__row-icon--${item.tone}`}
                       >
@@ -314,10 +168,7 @@ function HeroSection() {
                         <span className="hero__row-sub">{item.subtitle}</span>
                       </div>
 
-                      <span className="hero__row-badge">
-                        <BadgeIcon size={13} />
-                        <span>{item.badge}</span>
-                      </span>
+                      <span className="hero__row-badge">{item.badge}</span>
                     </div>
                   );
                 })}
@@ -325,7 +176,7 @@ function HeroSection() {
 
               <div className="hero__showcase-footer">
                 <span className="hero__showcase-footer-label">
-                  Built for local growth &amp; verified connections
+                  Creative content built to convert visitors into leads
                 </span>
                 <span className="hero__showcase-bars">
                   <span />
@@ -337,11 +188,11 @@ function HeroSection() {
 
             <div className="hero__float-badge hero__float-badge--bottom float">
               <span className="hero__float-icon gradient-bg">
-                <Sparkles size={15} />
+                <TrendingUp size={15} />
               </span>
               <div>
-                <span className="hero__float-title">Fast Discovery</span>
-                <span className="hero__float-sub">Connect in seconds</span>
+                <span className="hero__float-title">Conversion Driven</span>
+                <span className="hero__float-sub">Built for enquiries</span>
               </div>
             </div>
           </div>

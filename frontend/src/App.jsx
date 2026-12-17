@@ -1,6 +1,9 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import MainLayout from './layouts/MainLayout';
 import Home from './pages/Home';
+import { popularCategories } from './data/categoriesData';
 
 function RoutePlaceholder({ title, path }) {
   return (
@@ -13,6 +16,47 @@ function RoutePlaceholder({ title, path }) {
             Temporary placeholder for <code>{path}</code>. Page content will be
             implemented in upcoming steps.
           </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CategoryPlaceholder() {
+  const { slug } = useParams();
+  const category = popularCategories.find((item) => item.slug === slug);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
+  return (
+    <section className="section">
+      <div className="container">
+        <div
+          className="card text-center fadeIn"
+          style={{ maxWidth: '640px', marginInline: 'auto' }}
+        >
+          <span className="eyebrow">
+            {category ? category.businessCount : 'Category Listing'}
+          </span>
+          <h1 className="section-heading">
+            {category ? category.name : 'Category Not Found'}
+          </h1>
+          <p
+            style={{
+              color: 'var(--color-text-secondary)',
+              marginBottom: '1.5rem',
+            }}
+          >
+            {category
+              ? `${category.description} Full category directory listings for /categories/${slug} will be added in upcoming steps.`
+              : `No category matched "${slug}".`}
+          </p>
+          <Link to="/" className="secondary-btn">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to Home</span>
+          </Link>
         </div>
       </div>
     </section>
@@ -33,6 +77,7 @@ function App() {
             path="/businesses"
             element={<RoutePlaceholder title="Businesses" path="/businesses" />}
           />
+          <Route path="/categories/:slug" element={<CategoryPlaceholder />} />
           <Route
             path="/about"
             element={<RoutePlaceholder title="About Us" path="/about" />}

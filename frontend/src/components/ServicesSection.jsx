@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Layers } from 'lucide-react';
+import { Layers, PhoneCall, Sparkles } from 'lucide-react';
 import { coreServices } from '../data/servicesData';
+import ServiceCard from './ServiceCard';
 import '../styles/ServicesSection.css';
 
 function ServicesSection() {
@@ -14,62 +15,46 @@ function ServicesSection() {
         <div className="services__header text-center fadeIn">
           <span className="eyebrow">
             <Layers size={14} aria-hidden="true" />
-            <span>Our Core Services</span>
+            <span>WHAT WE DO</span>
           </span>
           <h2 id="services-heading" className="section-heading">
-            Digital Marketing Services Built for{' '}
-            <span className="gradient-text">Real Business Growth</span>
+            Everything Your Business Needs to{' '}
+            <span className="services__heading-accent">Grow Online</span>
           </h2>
           <p className="services__subtitle">
-            From scroll-stopping Reels and paid advertising to high-converting
-            websites and brand design, we handle everything your business needs
-            to stand out online.
+            From creative content to powerful digital campaigns, we provide
+            everything your business needs to build a strong online presence.
           </p>
         </div>
 
         <div className="services__grid">
-          {coreServices.map((service) => {
-            const ServiceIcon = service.icon;
-            return (
-              <article key={service.id} className="card service-card hoverLift">
-                <div className="service-card__top">
-                  <span
-                    className={`service-card__icon service-card__icon--${service.accent}`}
-                    aria-hidden="true"
-                  >
-                    <ServiceIcon size={24} />
-                  </span>
-                  <span className="service-card__tag">{service.shortTag}</span>
-                </div>
+          {coreServices.map((service) => (
+            <ServiceCard key={service.id} service={service} />
+          ))}
+        </div>
 
-                <h3 className="service-card__title">{service.title}</h3>
-                <p className="service-card__desc">{service.shortDescription}</p>
+        <div className="card services__cta-banner fadeIn">
+          <div className="services__cta-copy">
+            <span className="services__cta-badge">
+              <Sparkles size={13} aria-hidden="true" />
+              <span>Free Strategy Guidance</span>
+            </span>
+            <h3 className="services__cta-title">
+              Not Sure What Your Business Needs?
+            </h3>
+            <p className="services__cta-text">
+              Let&apos;s discuss your goals and find the right digital solution
+              for your business.
+            </p>
+          </div>
 
-                <ul className="service-card__benefits">
-                  {service.benefits.map((benefit) => (
-                    <li key={benefit} className="service-card__benefit">
-                      <Check
-                        size={15}
-                        className="service-card__check"
-                        aria-hidden="true"
-                      />
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="service-card__footer">
-                  <Link
-                    to={`/services/${service.slug}`}
-                    className="primary-btn service-card__btn"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+          <Link
+            to="/contact?intent=consultation"
+            className="primary-btn services__cta-btn"
+          >
+            <PhoneCall size={17} aria-hidden="true" />
+            <span>Get Free Consultation</span>
+          </Link>
         </div>
       </div>
     </section>

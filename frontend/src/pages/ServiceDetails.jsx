@@ -57,18 +57,32 @@ function ServiceDetails() {
         <div className="service-details__grid">
           <div className="service-details__main">
             <div className="card service-details__hero-card fadeIn">
-              <span
-                className={`service-card__icon service-card__icon--${service.accent}`}
-                aria-hidden="true"
-              >
-                <ServiceIcon size={26} />
-              </span>
+              <div className="service-details__media">
+                <img
+                  src={service.image}
+                  alt={`${service.title} visual showcase`}
+                  className="service-details__image"
+                />
+              </div>
 
-              <h1 className="service-details__title">{service.title}</h1>
-              <p className="service-details__lead">{service.fullDescription}</p>
+              <div className="service-details__hero-body">
+                <div className="service-details__title-row">
+                  <span
+                    className={`service-details__icon service-card__icon--${service.accent}`}
+                    aria-hidden="true"
+                  >
+                    <ServiceIcon size={24} />
+                  </span>
+                  <h1 className="service-details__title">{service.title}</h1>
+                </div>
 
-              <div className="service-details__ideal">
-                <strong>Ideal for:</strong> {service.idealFor}
+                <p className="service-details__lead">
+                  {service.fullDescription}
+                </p>
+
+                <div className="service-details__ideal">
+                  <strong>Ideal for:</strong> {service.idealFor}
+                </div>
               </div>
             </div>
 
@@ -76,7 +90,7 @@ function ServiceDetails() {
               <section className="card service-details__panel">
                 <h2 className="service-details__panel-title">
                   <Sparkles size={18} aria-hidden="true" />
-                  <span>Key Benefits</span>
+                  <span>What&apos;s Included</span>
                 </h2>
                 <ul className="service-details__list">
                   {service.benefits.map((item) => (
@@ -91,7 +105,7 @@ function ServiceDetails() {
               <section className="card service-details__panel">
                 <h2 className="service-details__panel-title">
                   <CheckCircle2 size={18} aria-hidden="true" />
-                  <span>What You Receive</span>
+                  <span>Key Deliverables</span>
                 </h2>
                 <ul className="service-details__list">
                   {service.deliverables.map((item) => (
@@ -109,9 +123,8 @@ function ServiceDetails() {
             <div className="card service-details__cta-card">
               <h2>Ready to Get Started?</h2>
               <p>
-                Book a free consultation for{' '}
-                <strong>{service.title}</strong> and receive a customized scope
-                and quotation for your business.
+                Book a free consultation for <strong>{service.title}</strong>{' '}
+                and receive a customized scope and quotation for your business.
               </p>
 
               <div className="service-details__cta-actions">

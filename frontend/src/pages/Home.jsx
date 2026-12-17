@@ -1,15 +1,27 @@
 import HeroSection from '../components/HeroSection';
-import CategoriesSection from '../components/CategoriesSection';
+import ServicesSection from '../components/ServicesSection';
 import WhyChooseUsSection from '../components/WhyChooseUsSection';
-import SuccessStoriesSection from '../components/SuccessStoriesSection';
+import PortfolioSection from '../components/PortfolioSection';
+import ProcessSection from '../components/ProcessSection';
+import IndustriesSection from '../components/IndustriesSection';
+import TestimonialsSection from '../components/TestimonialsSection';
+import PricingSection from '../components/PricingSection';
+import FaqSection from '../components/FaqSection';
+import CtaSection from '../components/CtaSection';
 
 function Home() {
   return (
     <>
       <HeroSection />
-      <CategoriesSection />
+      <ServicesSection />
       <WhyChooseUsSection />
-      <SuccessStoriesSection />
+      <PortfolioSection />
+      <ProcessSection />
+      <IndustriesSection />
+      <TestimonialsSection />
+      <PricingSection />
+      <FaqSection />
+      <CtaSection />
     </>
   );
 }

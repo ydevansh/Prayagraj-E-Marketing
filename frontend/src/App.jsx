@@ -1,12 +1,15 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import MainLayout from './layouts/MainLayout';
 import Home from './pages/Home';
+import ServicesPage from './pages/ServicesPage';
+import ServiceDetails from './pages/ServiceDetails';
+import PortfolioPage from './pages/PortfolioPage';
 import CaseStudyDetails from './pages/CaseStudyDetails';
-import { popularCategories } from './data/categoriesData';
+import PricingPage from './pages/PricingPage';
+import Contact from './pages/Contact';
 
-function RoutePlaceholder({ title, path }) {
+function RoutePlaceholder({ title, subtitle, path }) {
   return (
     <section className="section">
       <div className="container">
@@ -14,48 +17,20 @@ function RoutePlaceholder({ title, path }) {
           className="card text-center fadeIn"
           style={{ maxWidth: '640px', marginInline: 'auto' }}
         >
-          <span className="eyebrow">Route Ready</span>
+          <span className="eyebrow">Prayagraj E-Marketing</span>
           <h1 className="section-heading">{title}</h1>
-          <p style={{ color: 'var(--color-text-secondary)' }}>
-            Temporary placeholder for <code>{path}</code>. Page content will be
-            implemented in upcoming steps.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CategoryPlaceholder() {
-  const { slug } = useParams();
-  const category = popularCategories.find((item) => item.slug === slug);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
-
-  return (
-    <section className="section">
-      <div className="container">
-        <div
-          className="card text-center fadeIn"
-          style={{ maxWidth: '640px', marginInline: 'auto' }}
-        >
-          <span className="eyebrow">
-            {category ? category.businessCount : 'Industry Focus'}
-          </span>
-          <h1 className="section-heading">
-            {category ? category.name : 'Category Not Found'}
-          </h1>
           <p
             style={{
               color: 'var(--color-text-secondary)',
               marginBottom: '1.5rem',
             }}
           >
-            {category
-              ? `${category.description} Dedicated agency solutions for /categories/${slug} will be expanded in upcoming steps.`
-              : `No category matched "${slug}".`}
+            {subtitle || (
+              <>
+                Page content for <code>{path}</code> will be expanded in
+                upcoming steps.
+              </>
+            )}
           </p>
           <Link to="/" className="secondary-btn">
             <ArrowLeft size={16} aria-hidden="true" />
@@ -73,48 +48,41 @@ function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
-          <Route
-            path="/services"
-            element={<RoutePlaceholder title="Services" path="/services" />}
-          />
-          <Route
-            path="/businesses"
-            element={
-              <RoutePlaceholder
-                title="Businesses We Serve"
-                path="/businesses"
-              />
-            }
-          />
-          <Route path="/categories/:slug" element={<CategoryPlaceholder />} />
-          <Route
-            path="/case-studies/:slug"
-            element={<CaseStudyDetails />}
-          />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:slug" element={<ServiceDetails />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/case-studies/:slug" element={<CaseStudyDetails />} />
+          <Route path="/pricing" element={<PricingPage />} />
           <Route
             path="/about"
-            element={<RoutePlaceholder title="About Us" path="/about" />}
-          />
-          <Route
-            path="/portfolio"
-            element={<RoutePlaceholder title="Portfolio" path="/portfolio" />}
+            element={
+              <RoutePlaceholder
+                title="About Prayagraj E-Marketing"
+                subtitle="We are a creative digital marketing agency helping local businesses and startups grow through Reels & video editing, paid ads, custom websites, social media management, and branding."
+                path="/about"
+              />
+            }
           />
           <Route
             path="/blog"
-            element={<RoutePlaceholder title="Blog" path="/blog" />}
-          />
-          <Route
-            path="/contact"
             element={
               <RoutePlaceholder
-                title="Contact & Get a Quote"
-                path="/contact"
+                title="Digital Marketing Insights & Blog"
+                subtitle="Articles and growth guides on Reels strategy, Meta & Google Ads, and brand building will be published here."
+                path="/blog"
               />
             }
           />
+          <Route path="/contact" element={<Contact />} />
           <Route
             path="*"
-            element={<RoutePlaceholder title="Page Not Found" path="*" />}
+            element={
+              <RoutePlaceholder
+                title="Page Not Found"
+                subtitle="The page you are looking for does not exist."
+                path="*"
+              />
+            }
           />
         </Route>
       </Routes>

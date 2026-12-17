@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Footer Styles — Agency Multi-Column Footer
+   ========================================================================== */
+
+.footer {
+  background-color: #0F172A;
+  color: #E2E8F0;
+  padding-top: 4rem;
+  margin-top: auto;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 0.85fr)) minmax(0, 1.05fr);
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.footer__logo-img {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.footer__brand-text {
+  font-size: 1.125rem;
+  font-weight: var(--fw-bold);
+}
+
+.footer__brand-lead {
+  color: #FFFFFF;
+}
+
+.footer__brand-accent {
+  color: #60A5FA;
+}
+
+.footer__tagline {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #94A3B8;
+  max-width: 36ch;
+  margin-bottom: 1.35rem;
+}
+
+.footer__cta-btn {
+  padding: 0.78rem 1.3rem;
+  font-size: 0.875rem;
+}
+
+.footer__heading {
+  font-size: 0.9375rem;
+  font-weight: var(--fw-bold);
+  color: #FFFFFF;
+  margin-bottom: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.footer__links,
+.footer__contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer__link {
+  font-size: 0.9rem;
+  color: #94A3B8;
+  transition: color var(--transition-fast);
+}
+
+.footer__link:hover {
+  color: #FFFFFF;
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: #CBD5E1;
+}
+
+.footer__contact-item svg {
+  color: #60A5FA;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.footer__whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+  padding: 0.68rem 1.1rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  color: #6EE7B7;
+  font-size: 0.875rem;
+  font-weight: var(--fw-semibold);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.footer__whatsapp-btn:hover {
+  background-color: #10B981;
+  color: #FFFFFF;
+}
+
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding-block: 1.25rem;
+}
+
+.footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: #94A3B8;
+}
+
+.footer__bottom-note {
+  color: #64748B;
+}
+
+/* Tablet & Laptop (<= 1024px) */
+@media (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+/* Mobile (<= 560px) */
+@media (max-width: 560px) {
+  .footer {
+    padding-top: 3rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .footer__bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

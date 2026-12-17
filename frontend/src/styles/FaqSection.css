@@ -1,0 +1,87 @@
+/* ==========================================================================
+   FaqSection Styles — Accessible Accordion FAQ
+   ========================================================================== */
+
+.faq__header {
+  max-width: 640px;
+  margin-inline: auto;
+  margin-bottom: 2.5rem;
+}
+
+.faq__subtitle {
+  color: var(--color-text-secondary);
+  font-size: 1.03125rem;
+  line-height: var(--lh-base);
+}
+
+.faq__list {
+  max-width: 820px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.faq-item {
+  padding: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.faq-item--open {
+  border-color: #C7DBF7;
+  box-shadow: var(--shadow-md);
+}
+
+.faq-item__trigger {
+  width: 100%;
+  padding: 1.2rem 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  background-color: var(--color-bg);
+}
+
+.faq-item__question {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.faq-item__icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  transition: transform var(--transition-base);
+}
+
+.faq-item__icon--rotated {
+  transform: rotate(180deg);
+}
+
+.faq-item__panel {
+  padding: 0 1.45rem 1.25rem;
+  border-top: 1px solid #F1F5F9;
+}
+
+.faq-item__answer {
+  padding-top: 0.85rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 480px) {
+  .faq-item__trigger {
+    padding: 1rem 1.15rem;
+  }
+
+  .faq-item__panel {
+    padding: 0 1.15rem 1.1rem;
+  }
+}

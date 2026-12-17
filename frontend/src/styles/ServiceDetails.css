@@ -1,0 +1,220 @@
+/* ==========================================================================
+   ServiceDetails Styles — Dedicated Agency Service Overview Page
+   ========================================================================== */
+
+.service-details {
+  background-color: var(--color-bg-section);
+}
+
+.service-details__empty {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.service-details__empty-text {
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.service-details__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.service-details__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.service-details__back:hover {
+  color: var(--color-primary-dark);
+}
+
+.service-details__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.95fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.service-details__main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.service-details__hero-card {
+  padding: 2rem;
+}
+
+.service-details__title {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-text);
+  margin-top: 1.15rem;
+  margin-bottom: 0.85rem;
+}
+
+.service-details__lead {
+  font-size: 1.03125rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.service-details__ideal {
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-light);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+}
+
+.service-details__panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.service-details__panel {
+  padding: 1.5rem;
+}
+
+.service-details__panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.service-details__panel-title svg {
+  color: var(--color-primary);
+}
+
+.service-details__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.service-details__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.service-details__list svg {
+  color: var(--color-primary);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.service-details__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.service-details__cta-card {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F4F8FF 100%);
+  border-color: #CFE2FC;
+}
+
+.service-details__cta-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.service-details__cta-card p {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.35rem;
+}
+
+.service-details__cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.service-details__cta-actions a {
+  width: 100%;
+}
+
+.service-details__whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: #10B981;
+  color: #FFFFFF;
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-semibold);
+  transition: background-color var(--transition-fast);
+}
+
+.service-details__whatsapp-btn:hover {
+  background-color: #059669;
+}
+
+.service-details__other-card h3 {
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  margin-bottom: 0.9rem;
+}
+
+.service-details__other-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.service-details__other-card a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-section);
+  font-size: 0.9rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.service-details__other-card a:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+@media (max-width: 960px) {
+  .service-details__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .service-details__panels {
+    grid-template-columns: 1fr;
+  }
+
+  .service-details__hero-card {
+    padding: 1.35rem;
+  }
+}

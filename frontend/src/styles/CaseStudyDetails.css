@@ -1,0 +1,230 @@
+/* ==========================================================================
+   CaseStudyDetails Styles — Dedicated Agency Project Showcase Page
+   ========================================================================== */
+
+.case-study {
+  background-color: var(--color-bg);
+}
+
+.case-study__not-found {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.case-study__not-found-text {
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.case-study__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.case-study__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.case-study__back-link:hover {
+  color: var(--color-primary-dark);
+}
+
+.case-study__demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  background-color: #F5F3FF;
+  border: 1px solid #E9D5FF;
+  color: #6D28D9;
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+}
+
+.case-study__hero {
+  margin-bottom: 2.5rem;
+}
+
+.case-study__hero-copy {
+  max-width: 780px;
+  margin-bottom: 1.75rem;
+}
+
+.case-study__title {
+  font-size: clamp(1.95rem, 3.6vw, 2.9rem);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  margin-bottom: 0.85rem;
+}
+
+.case-study__lead {
+  font-size: 1.09375rem;
+  line-height: var(--lh-base);
+  color: var(--color-text-secondary);
+}
+
+.case-study__media {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  max-height: 480px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  background-color: var(--color-bg-section);
+}
+
+.case-study__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-study__details-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.case-study__main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.case-study__panel {
+  padding: 1.65rem;
+}
+
+.case-study__panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.1875rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: 0.75rem;
+}
+
+.case-study__panel-title svg {
+  color: var(--color-primary);
+}
+
+.case-study__panel-text {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.case-study__deliverables {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.case-study__deliverable-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--color-text);
+  font-size: 0.96875rem;
+}
+
+.case-study__deliverable-item svg {
+  color: var(--color-primary);
+  margin-top: 0.22rem;
+  flex-shrink: 0;
+}
+
+.case-study__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.case-study__meta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.case-study__meta-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748B;
+  margin-bottom: 0.5rem;
+}
+
+.case-study__meta-value {
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.case-study__cta-card {
+  background: linear-gradient(145deg, #F5F9FF 0%, #F7F2FF 100%);
+  border-color: #DBEAFE;
+}
+
+.case-study__cta-title {
+  font-size: 1.15rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.case-study__cta-text {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.case-study__cta-btn {
+  width: 100%;
+  background: var(--gradient-blue);
+  border-color: transparent;
+}
+
+.case-study__disclaimer {
+  margin-top: 2.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-section);
+  border: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* Tablet & Mobile (<= 960px) */
+@media (max-width: 960px) {
+  .case-study__details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .case-study__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .case-study__panel {
+    padding: 1.25rem;
+  }
+}

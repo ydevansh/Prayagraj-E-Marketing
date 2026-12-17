@@ -65,9 +65,12 @@ function Navbar() {
           aria-label={`${siteConfig.brand.name} Home`}
           onClick={closeMenu}
         >
-          <span className="navbar__logo-mark" aria-hidden="true">
-            {siteConfig.brand.logoLetter}
-          </span>
+          <img
+            src="/favicon.png"
+            alt=""
+            aria-hidden="true"
+            className="navbar__logo-img"
+          />
           <span className="navbar__brand-text">
             <span className="navbar__brand-lead">
               {siteConfig.brand.nameLead}

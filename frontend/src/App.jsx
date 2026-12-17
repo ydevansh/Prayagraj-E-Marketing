@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
+import Home from './pages/Home';
 
 function RoutePlaceholder({ title, path }) {
   return (
@@ -23,10 +24,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<MainLayout />}>
-          <Route
-            path="/"
-            element={<RoutePlaceholder title="Prayagraj E-Marketing" path="/" />}
-          />
+          <Route path="/" element={<Home />} />
           <Route
             path="/services"
             element={<RoutePlaceholder title="Services" path="/services" />}

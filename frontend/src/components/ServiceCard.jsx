@@ -13,7 +13,7 @@ function ServiceCard({ service }) {
       >
         <img
           src={service.image}
-          alt={`${service.title} visual showcase`}
+          alt={`${service.title} showcase`}
           className="service-card__image"
           loading="lazy"
         />

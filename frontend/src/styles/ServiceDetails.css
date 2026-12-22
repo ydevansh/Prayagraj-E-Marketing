@@ -92,6 +92,26 @@
   flex-shrink: 0;
 }
 
+.service-details__icon--warm {
+  background: var(--gradient-primary);
+}
+
+.service-details__icon--blue {
+  background: var(--gradient-blue);
+}
+
+.service-details__icon--indigo {
+  background: linear-gradient(135deg, #287CE0 0%, #5B5CE6 100%);
+}
+
+.service-details__icon--purple {
+  background: linear-gradient(135deg, #7652E8 0%, #A747E8 100%);
+}
+
+.service-details__icon--rose {
+  background: linear-gradient(135deg, #F044A7 0%, #A747E8 100%);
+}
+
 .service-details__title {
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   font-weight: var(--fw-extrabold);

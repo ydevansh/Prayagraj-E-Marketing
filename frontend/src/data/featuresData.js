@@ -1,40 +1,86 @@
-import { Layers, PhoneCall, Target, Video } from 'lucide-react';
+import {
+  Award,
+  CheckCircle2,
+  Headphones,
+  Lightbulb,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Target,
+  Users,
+  Wallet,
+} from 'lucide-react';
 
 export const whyChooseUsFeatures = [
   {
-    id: 'creative-storytelling',
-    number: '01',
-    title: 'Scroll-Stopping Reels & Visuals',
+    id: 'creative-approach',
+    title: 'Creative Approach',
     description:
-      'High-retention video edits, modern ad creatives, and clean branding designed to grab attention on social feeds.',
-    icon: Video,
+      'We create engaging visual content and marketing ideas that make your business stand out.',
+    icon: Lightbulb,
     tone: 'warm',
   },
   {
-    id: 'lead-focused-campaigns',
-    number: '02',
-    title: 'Enquiry-Driven Ad Campaigns',
+    id: 'customized-solutions',
+    title: 'Customized Solutions',
     description:
-      'Targeted Instagram, Facebook, and Google Ads structured to turn local viewers into genuine customer leads.',
-    icon: Target,
+      'Every business is different. We create digital solutions based on your goals and requirements.',
+    icon: SlidersHorizontal,
     tone: 'blue',
   },
   {
-    id: 'all-in-one-agency',
-    number: '03',
-    title: 'Complete Digital Stack',
+    id: 'professional-quality',
+    title: 'Professional Quality',
     description:
-      'Video editing, social media management, branding, and custom websites delivered cohesively under one roof.',
-    icon: Layers,
+      'Get high-quality videos, creative designs, advertisements and professional websites.',
+    icon: Award,
     tone: 'indigo',
   },
   {
-    id: 'local-growth-partner',
-    number: '04',
-    title: 'Dedicated Growth Support',
+    id: 'result-focused-strategy',
+    title: 'Result-Focused Strategy',
     description:
-      'Transparent communication, clear reporting, and strategies tailored to Prayagraj businesses and growing brands.',
-    icon: PhoneCall,
+      'We focus on meaningful business objectives such as visibility, enquiries and customer engagement.',
+    icon: Target,
     tone: 'purple',
+  },
+  {
+    id: 'affordable-solutions',
+    title: 'Affordable Solutions',
+    description:
+      'Get professional digital services with flexible solutions suitable for different business needs.',
+    icon: Wallet,
+    tone: 'blue',
+  },
+  {
+    id: 'dedicated-support',
+    title: 'Dedicated Support',
+    description:
+      'We maintain clear communication and provide support throughout your project.',
+    icon: Headphones,
+    tone: 'rose',
+  },
+];
+
+export const whyTrustHighlights = [
+  {
+    id: 'creative-solutions',
+    label: 'Creative Solutions',
+    icon: Sparkles,
+  },
+  {
+    id: 'client-focused-approach',
+    label: 'Client-Focused Approach',
+    icon: Users,
+  },
+  {
+    id: 'professional-execution',
+    label: 'Professional Execution',
+    icon: CheckCircle2,
+  },
+  {
+    id: 'continuous-support',
+    label: 'Continuous Support',
+    icon: ShieldCheck,
   },
 ];

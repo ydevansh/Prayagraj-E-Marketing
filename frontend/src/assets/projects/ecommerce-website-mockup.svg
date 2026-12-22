@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5EEFF" />
+      <stop offset="50%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#EAF3FF" />
+    </linearGradient>
+    <linearGradient id="shopBanner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#287CE0" />
+      <stop offset="55%" stop-color="#7652E8" />
+      <stop offset="100%" stop-color="#F044A7" />
+    </linearGradient>
+    <filter id="sh9" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1E293B" flood-opacity="0.12" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg9)" />
+
+  <g filter="url(#sh9)">
+    <rect x="64" y="54" width="672" height="392" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+    <!-- Store Header -->
+    <rect x="64" y="54" width="672" height="52" rx="22" fill="#F8FAFC" />
+    <rect x="64" y="86" width="672" height="20" fill="#F8FAFC" />
+    <rect x="96" y="72" width="104" height="16" rx="8" fill="#287CE0" />
+    <rect x="260" y="74" width="220" height="12" rx="6" fill="#CBD5E1" />
+    <circle cx="672" cy="80" r="14" fill="#EAF3FF" />
+    <circle cx="678" cy="70" r="5" fill="#F044A7" />
+
+    <!-- Promo Storefront Banner -->
+    <rect x="96" y="124" width="608" height="106" rx="18" fill="url(#shopBanner)" />
+    <rect x="128" y="148" width="228" height="20" rx="10" fill="#FFFFFF" />
+    <rect x="128" y="180" width="142" height="26" rx="13" fill="#FFFFFF" opacity="0.28" />
+    <circle cx="628" cy="177" r="36" fill="#FFFFFF" opacity="0.18" />
+
+    <!-- Product Grid Cards -->
+    <rect x="96" y="252" width="188" height="170" rx="16" fill="#F8FAFC" stroke="#E2E8F0" />
+    <rect x="110" y="266" width="160" height="90" rx="12" fill="#EAF3FF" />
+    <rect x="110" y="368" width="110" height="12" rx="6" fill="#1E293B" />
+    <rect x="110" y="390" width="68" height="14" rx="7" fill="#287CE0" />
+
+    <rect x="306" y="252" width="188" height="170" rx="16" fill="#F8FAFC" stroke="#E2E8F0" />
+    <rect x="320" y="266" width="160" height="90" rx="12" fill="#FDF2F8" />
+    <rect x="320" y="368" width="118" height="12" rx="6" fill="#1E293B" />
+    <rect x="320" y="390" width="68" height="14" rx="7" fill="#F044A7" />
+
+    <rect x="516" y="252" width="188" height="170" rx="16" fill="#F8FAFC" stroke="#E2E8F0" />
+    <rect x="530" y="266" width="160" height="90" rx="12" fill="#F5F3FF" />
+    <rect x="530" y="368" width="104" height="12" rx="6" fill="#1E293B" />
+    <rect x="530" y="390" width="68" height="14" rx="7" fill="#7652E8" />
+  </g>
+</svg>

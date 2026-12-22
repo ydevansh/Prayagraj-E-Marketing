@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5EE" />
+      <stop offset="50%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#EEF4FF" />
+    </linearGradient>
+    <linearGradient id="stage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="warmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8B42" />
+      <stop offset="55%" stop-color="#F044A7" />
+      <stop offset="100%" stop-color="#A747E8" />
+    </linearGradient>
+    <filter id="sh2" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.14" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg2)" />
+  <circle cx="670" cy="95" r="145" fill="#FF8B42" opacity="0.09" />
+  <circle cx="130" cy="420" r="150" fill="#287CE0" opacity="0.07" />
+
+  <g filter="url(#sh2)">
+    <rect x="70" y="54" width="660" height="392" rx="26" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+    <!-- Top studio toolbar -->
+    <rect x="70" y="54" width="660" height="48" rx="26" fill="#F8FAFC" />
+    <rect x="70" y="82" width="660" height="20" fill="#F8FAFC" />
+    <circle cx="102" cy="78" r="6" fill="#FF8B42" />
+    <circle cx="122" cy="78" r="6" fill="#F044A7" />
+    <circle cx="142" cy="78" r="6" fill="#287CE0" />
+    <rect x="572" y="68" width="130" height="20" rx="10" fill="url(#warmGrad)" opacity="0.9" />
+
+    <!-- Main Product Video Stage -->
+    <rect x="98" y="122" width="420" height="222" rx="18" fill="url(#stage)" />
+    <circle cx="308" cy="233" r="68" fill="url(#warmGrad)" opacity="0.22" />
+    <rect x="256" y="182" width="104" height="102" rx="24" fill="url(#warmGrad)" />
+    <circle cx="308" cy="233" r="24" fill="#FFFFFF" opacity="0.95" />
+    <polygon points="301,221 301,245 321,233" fill="#F044A7" />
+    <!-- Safe-zone corner marks -->
+    <path d="M120 156 V140 H136 M480 140 H496 V156 M120 310 V326 H136 M480 326 H496 V310" stroke="#94A3B8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+    <!-- Right Storyboard Shots -->
+    <rect x="536" y="122" width="166" height="64" rx="12" fill="#EAF3FF" stroke="#BFDBFE" />
+    <rect x="550" y="138" width="44" height="32" rx="8" fill="#287CE0" />
+    <rect x="606" y="142" width="76" height="10" rx="5" fill="#1E293B" opacity="0.7" />
+    <rect x="606" y="158" width="52" height="8" rx="4" fill="#64748B" opacity="0.55" />
+
+    <rect x="536" y="201" width="166" height="64" rx="12" fill="#FDF2F8" stroke="#FBCFE8" />
+    <rect x="550" y="217" width="44" height="32" rx="8" fill="#F044A7" />
+    <rect x="606" y="221" width="76" height="10" rx="5" fill="#1E293B" opacity="0.7" />
+    <rect x="606" y="237" width="56" height="8" rx="4" fill="#64748B" opacity="0.55" />
+
+    <rect x="536" y="280" width="166" height="64" rx="12" fill="#F5F3FF" stroke="#DDD6FE" />
+    <rect x="550" y="296" width="44" height="32" rx="8" fill="#7652E8" />
+    <rect x="606" y="300" width="72" height="10" rx="5" fill="#1E293B" opacity="0.7" />
+    <rect x="606" y="316" width="48" height="8" rx="4" fill="#64748B" opacity="0.55" />
+
+    <!-- Bottom Filmstrip Timeline -->
+    <rect x="98" y="364" width="604" height="54" rx="12" fill="#F1F5F9" />
+    <rect x="110" y="374" width="142" height="34" rx="8" fill="#287CE0" />
+    <rect x="260" y="374" width="168" height="34" rx="8" fill="url(#warmGrad)" />
+    <rect x="436" y="374" width="136" height="34" rx="8" fill="#7652E8" />
+    <rect x="580" y="374" width="110" height="34" rx="8" fill="#0F172A" opacity="0.82" />
+  </g>
+</svg>

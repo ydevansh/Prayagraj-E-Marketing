@@ -63,13 +63,18 @@ function Footer() {
         <div className="footer__col">
           <h3 className="footer__heading">Core Services</h3>
           <ul className="footer__links">
-            {coreServices.map((service) => (
+            {coreServices.slice(0, 6).map((service) => (
               <li key={service.id}>
                 <Link to={`/services/${service.slug}`} className="footer__link">
                   {service.title}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/services" className="footer__link">
+                View All 10 Services
+              </Link>
+            </li>
           </ul>
         </div>
 

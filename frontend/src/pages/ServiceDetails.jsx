@@ -68,7 +68,7 @@ function ServiceDetails() {
               <div className="service-details__hero-body">
                 <div className="service-details__title-row">
                   <span
-                    className={`service-details__icon service-card__icon--${service.accent}`}
+                    className={`service-details__icon service-details__icon--${service.accent}`}
                     aria-hidden="true"
                   >
                     <ServiceIcon size={24} />

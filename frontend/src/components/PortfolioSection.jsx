@@ -5,13 +5,13 @@ import { portfolioCategories, sampleProjects } from '../data/projectsData';
 import ProjectCard from './ProjectCard';
 import '../styles/PortfolioSection.css';
 
-function PortfolioSection({ showViewAll = true }) {
-  const [activeFilter, setActiveFilter] = useState('All');
+function PortfolioSection() {
+  const [activeCategory, setActiveCategory] = useState('All Projects');
 
   const filteredProjects =
-    activeFilter === 'All'
+    activeCategory === 'All Projects'
       ? sampleProjects
-      : sampleProjects.filter((project) => project.category === activeFilter);
+      : sampleProjects.filter((project) => project.category === activeCategory);
 
   return (
     <section
@@ -20,28 +20,20 @@ function PortfolioSection({ showViewAll = true }) {
       aria-labelledby="portfolio-heading"
     >
       <div className="container">
-        <div className="portfolio__header fadeIn">
-          <div className="portfolio__header-copy">
-            <span className="eyebrow">
-              <Sparkles size={14} aria-hidden="true" />
-              <span>Our Creative Work</span>
-            </span>
-            <h2 id="portfolio-heading" className="section-heading">
-              Creative Portfolio &amp;{' '}
-              <span className="portfolio__heading-accent">Sample Work</span>
-            </h2>
-            <p className="portfolio__subtitle">
-              Real strategies, video production, ad creatives, branding, and web
-              experiences built to help businesses grow online.
-            </p>
-          </div>
-
-          {showViewAll && (
-            <Link to="/portfolio" className="secondary-btn portfolio__view-btn">
-              <span>Explore Full Portfolio</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          )}
+        <div className="portfolio__header text-center fadeIn">
+          <span className="eyebrow">
+            <Sparkles size={14} aria-hidden="true" />
+            <span>OUR PORTFOLIO</span>
+          </span>
+          <h2 id="portfolio-heading" className="section-heading">
+            Creativity That Makes Businesses{' '}
+            <span className="portfolio__heading-accent">Stand Out</span>
+          </h2>
+          <p className="portfolio__subtitle">
+            Explore our creative work, digital experiences and marketing
+            solutions designed to help businesses build a stronger online
+            presence.
+          </p>
         </div>
 
         <div
@@ -50,7 +42,7 @@ function PortfolioSection({ showViewAll = true }) {
           aria-label="Filter portfolio by category"
         >
           {portfolioCategories.map((category) => {
-            const isSelected = activeFilter === category;
+            const isSelected = activeCategory === category;
             return (
               <button
                 key={category}
@@ -60,7 +52,7 @@ function PortfolioSection({ showViewAll = true }) {
                 className={`portfolio__filter-btn ${
                   isSelected ? 'portfolio__filter-btn--active' : ''
                 }`}
-                onClick={() => setActiveFilter(category)}
+                onClick={() => setActiveCategory(category)}
               >
                 {category}
               </button>
@@ -75,11 +67,29 @@ function PortfolioSection({ showViewAll = true }) {
         </div>
 
         <p className="portfolio__demo-note">
-          Note: Projects displayed above are clearly marked sample
-          demonstrations illustrating our Reels editing, advertising, branding,
-          and web design capabilities until verified client case studies are
-          added.
+          Sample Showcase: The 12 projects above are demonstration concepts
+          illustrating Prayagraj E-Marketing&apos;s creative and technical work
+          until verified client projects are added.
         </p>
+
+        <div className="card portfolio__cta-banner fadeIn">
+          <div className="portfolio__cta-copy">
+            <h3 className="portfolio__cta-title">
+              Want Work Like This for Your Business?
+            </h3>
+            <p className="portfolio__cta-text">
+              Let&apos;s create something amazing for your brand.
+            </p>
+          </div>
+
+          <Link
+            to="/contact?intent=quote"
+            className="primary-btn portfolio__cta-btn"
+          >
+            <span>Start Your Project</span>
+            <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

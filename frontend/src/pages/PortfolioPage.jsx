@@ -9,7 +9,7 @@ function PortfolioPage() {
 
   return (
     <>
-      <PortfolioSection showViewAll={false} />
+      <PortfolioSection />
       <CtaSection />
     </>
   );

@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import connectDB from './config/db.js';
+import inquiryRoutes from './routes/inquiryRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -29,6 +30,9 @@ app.get('/api/test', (req, res) => {
     message: 'Prayagraj E-Marketing API is running successfully',
   });
 });
+
+// Enquiry routes
+app.use('/api/inquiries', inquiryRoutes);
 
 // 404 handler for unknown routes
 app.use((req, res) => {

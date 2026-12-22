@@ -7,6 +7,7 @@ import ServiceDetails from './pages/ServiceDetails';
 import PortfolioPage from './pages/PortfolioPage';
 import CaseStudyDetails from './pages/CaseStudyDetails';
 import PricingPage from './pages/PricingPage';
+import BlogPage from './pages/BlogPage';
 import Contact from './pages/Contact';
 
 function RoutePlaceholder({ title, subtitle, path }) {
@@ -51,6 +52,7 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/:slug" element={<ServiceDetails />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/portfolio/:slug" element={<CaseStudyDetails />} />
           <Route path="/case-studies/:slug" element={<CaseStudyDetails />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route
@@ -63,16 +65,7 @@ function App() {
               />
             }
           />
-          <Route
-            path="/blog"
-            element={
-              <RoutePlaceholder
-                title="Digital Marketing Insights & Blog"
-                subtitle="Articles and growth guides on Reels strategy, Meta & Google Ads, and brand building will be published here."
-                path="/blog"
-              />
-            }
-          />
+          <Route path="/blog" element={<BlogPage />} />
           <Route path="/contact" element={<Contact />} />
           <Route
             path="*"

@@ -7,6 +7,7 @@ import IndustriesSection from '../components/IndustriesSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 import PricingSection from '../components/PricingSection';
 import FaqSection from '../components/FaqSection';
+import BlogSection from '../components/BlogSection';
 import CtaSection from '../components/CtaSection';
 
 function Home() {
@@ -21,6 +22,7 @@ function Home() {
       <TestimonialsSection />
       <PricingSection />
       <FaqSection />
+      <BlogSection showAllLink />
       <CtaSection />
     </>
   );

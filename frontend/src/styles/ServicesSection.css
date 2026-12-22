@@ -26,20 +26,17 @@
   line-height: var(--lh-base);
 }
 
-/* Balanced multi-column layout (3 top + 2 centered on desktop, 2-col tablet, 1-col mobile) */
+/* 3-Column Desktop, 2-Column Tablet, 1-Column Mobile Grid */
 .services__grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.65rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .service-card {
   display: flex;
   flex-direction: column;
-  flex: 1 1 calc(33.333% - 1.15rem);
-  min-width: 310px;
-  max-width: 384px;
+  height: 100%;
   padding: 0;
   overflow: hidden;
   background-color: var(--color-bg);
@@ -263,14 +260,8 @@
 /* Tablet (<= 1024px): Two-column grid */
 @media (max-width: 1024px) {
   .services__grid {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.35rem;
-  }
-
-  .service-card {
-    min-width: 0;
-    max-width: none;
   }
 }
 

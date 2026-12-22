@@ -53,9 +53,13 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, (error) => {
+  if (error) {
+    console.error(`Failed to start server on port ${PORT}: ${error.message}`);
+    process.exit(1);
+  }
   console.log(`Server running on port ${PORT}`);
-  flushPendingInquiries().catch((error) => {
-    console.error('Failed to flush pending enquiry queue:', error.message);
+  flushPendingInquiries().catch((flushError) => {
+    console.error('Failed to flush pending enquiry queue:', flushError.message);
   });
 });

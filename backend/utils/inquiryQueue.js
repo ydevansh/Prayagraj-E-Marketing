@@ -80,6 +80,7 @@ async function processQueuedInquiry({ queueId, payload, savedDocId }) {
 
   inFlightIds.add(queueId);
   const startedAt = Date.now();
+  console.log(`[Inquiry Email] Dispatching enquiry ${queueId} in background...`);
 
   try {
     const result = await sendInquiryEmailWithRetry(payload);

@@ -226,7 +226,7 @@ async function sendViaFormSubmit(inquiry, receiverEmail) {
   }
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 45000);
+  const timeoutId = setTimeout(() => controller.abort(), 90000);
 
   try {
     const response = await fetch(
@@ -275,7 +275,7 @@ async function sendViaFormSubmit(inquiry, receiverEmail) {
   } catch (error) {
     const reason =
       error.name === 'AbortError'
-        ? 'Mail gateway timed out after 45s'
+        ? 'Mail gateway timed out after 90s'
         : error.message;
     return {
       sent: false,
@@ -310,6 +310,10 @@ export async function sendInquiryEmailWithRetry(
     ) {
       return lastResult;
     }
+
+    console.warn(
+      `[Inquiry Email] Attempt ${attempt}/${maxAttempts} failed (${lastResult.provider}): ${lastResult.reason}`
+    );
 
     if (attempt < maxAttempts) {
       await waitMs(baseDelayMs * attempt);

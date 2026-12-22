@@ -47,8 +47,8 @@ const inquirySchema = new mongoose.Schema(
     },
     emailStatus: {
       type: String,
-      enum: ['sent', 'pending-activation', 'pending-config', 'failed'],
-      default: 'pending-config',
+      enum: ['queued', 'sent', 'pending-activation', 'pending-config', 'failed'],
+      default: 'queued',
     },
     emailError: {
       type: String,

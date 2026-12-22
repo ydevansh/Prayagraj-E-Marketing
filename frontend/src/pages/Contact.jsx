@@ -116,8 +116,9 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                   <CheckCircle2 size={28} />
                 </span>
                 <h2>
-                  {submitResult.emailStatus === 'sent'
-                    ? 'Enquiry Sent Successfully!'
+                  {submitResult.emailStatus === 'sent' ||
+                  submitResult.emailStatus === 'queued'
+                    ? 'Enquiry Submitted Successfully!'
                     : 'Enquiry Saved'}
                 </h2>
                 <p>

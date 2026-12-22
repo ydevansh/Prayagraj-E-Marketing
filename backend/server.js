@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import connectDB from './config/db.js';
 import inquiryRoutes from './routes/inquiryRoutes.js';
+import { flushPendingInquiries } from './utils/inquiryQueue.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -54,4 +55,7 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  flushPendingInquiries().catch((error) => {
+    console.error('Failed to flush pending enquiry queue:', error.message);
+  });
 });

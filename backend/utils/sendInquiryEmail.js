@@ -195,6 +195,12 @@ function buildClientConfirmationEmail(inquiry) {
   return { subject, text, html };
 }
 
+export function getMailProviderMode() {
+  const emailUser = process.env.EMAIL_USER?.trim();
+  const emailPass = process.env.EMAIL_PASS?.trim();
+  return emailUser && emailPass ? 'nodemailer' : 'formsubmit';
+}
+
 async function sendViaFormSubmit(inquiry, receiverEmail) {
   const clientOrigin = (
     process.env.CLIENT_URL?.trim() || 'http://localhost:5173'
@@ -219,6 +225,9 @@ async function sendViaFormSubmit(inquiry, receiverEmail) {
     payload._replyto = inquiry.email.trim();
   }
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 45000);
+
   try {
     const response = await fetch(
       `https://formsubmit.co/ajax/${encodeURIComponent(receiverEmail)}`,
@@ -231,6 +240,7 @@ async function sendViaFormSubmit(inquiry, receiverEmail) {
           Referer: `${clientOrigin}/`,
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       }
     );
 
@@ -263,13 +273,50 @@ async function sendViaFormSubmit(inquiry, receiverEmail) {
       reason: msg || `FormSubmit returned HTTP ${response.status}`,
     };
   } catch (error) {
+    const reason =
+      error.name === 'AbortError'
+        ? 'Mail gateway timed out after 45s'
+        : error.message;
     return {
       sent: false,
       status: 'failed',
       provider: 'formsubmit',
-      reason: error.message,
+      reason,
     };
+  } finally {
+    clearTimeout(timeoutId);
   }
+}
+
+function waitMs(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Retries transient email delivery failures without retrying non-transient setup errors.
+ */
+export async function sendInquiryEmailWithRetry(
+  inquiry,
+  { maxAttempts = 3, baseDelayMs = 4000 } = {}
+) {
+  let lastResult = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    lastResult = await sendInquiryEmail(inquiry);
+    if (
+      lastResult.sent ||
+      lastResult.status === 'pending-activation' ||
+      lastResult.status === 'pending-config'
+    ) {
+      return lastResult;
+    }
+
+    if (attempt < maxAttempts) {
+      await waitMs(baseDelayMs * attempt);
+    }
+  }
+
+  return lastResult;
 }
 
 /**

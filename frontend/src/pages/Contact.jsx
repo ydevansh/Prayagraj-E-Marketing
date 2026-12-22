@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { coreServices } from '../data/servicesData';
+import { submitInquiry } from '../api/inquiryApi';
 import '../styles/Contact.css';
 
 function ContactContent({ initialService, initialIndustry, intent }) {
@@ -25,7 +26,8 @@ function ContactContent({ initialService, initialIndustry, intent }) {
       : '',
   });
   const [errorMsg, setErrorMsg] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState(null);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -33,13 +35,52 @@ function ContactContent({ initialService, initialIndustry, intent }) {
     if (errorMsg) setErrorMsg('');
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim()) {
+
+    const trimmedName = formData.name.trim();
+    const trimmedPhone = formData.phone.trim();
+    const trimmedEmail = formData.email.trim();
+
+    if (!trimmedName || !trimmedPhone) {
       setErrorMsg('Please enter your name and phone or WhatsApp number.');
       return;
     }
-    setSubmitted(true);
+
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+
+    setErrorMsg('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await submitInquiry({
+        name: trimmedName,
+        businessName: formData.businessName.trim(),
+        phone: trimmedPhone,
+        email: trimmedEmail,
+        service: formData.service || 'General Consultation',
+        message: formData.message.trim(),
+        source: intent ? `website-${intent}` : 'website-contact-form',
+      });
+
+      setSubmitResult({
+        name: trimmedName,
+        message:
+          response.message ||
+          'Thank you! Your enquiry has been submitted successfully.',
+        emailStatus: response.data?.emailStatus || 'sent',
+      });
+    } catch (error) {
+      const serverMessage =
+        error.response?.data?.message ||
+        'Could not send your enquiry right now. Please make sure the backend server is running and try again.';
+      setErrorMsg(serverMessage);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const whatsappEntry = siteConfig.socials.find((s) => s.id === 'whatsapp');
@@ -69,22 +110,25 @@ function ContactContent({ initialService, initialIndustry, intent }) {
 
         <div className="contact-page__grid">
           <div className="card contact-page__form-card">
-            {submitted ? (
+            {submitResult ? (
               <div className="contact-page__success fadeIn" role="status">
                 <span className="contact-page__success-icon" aria-hidden="true">
                   <CheckCircle2 size={28} />
                 </span>
-                <h2>Enquiry Ready (Frontend Demo)</h2>
+                <h2>
+                  {submitResult.emailStatus === 'sent'
+                    ? 'Enquiry Sent Successfully!'
+                    : 'Enquiry Saved'}
+                </h2>
                 <p>
-                  Thank you, <strong>{formData.name}</strong>! Once our backend
-                  API is connected in upcoming steps, this consultation request
-                  will be saved directly to MongoDB and routed to our team.
+                  Thank you, <strong>{submitResult.name}</strong>.{' '}
+                  {submitResult.message}
                 </p>
                 <button
                   type="button"
                   className="secondary-btn"
                   onClick={() => {
-                    setSubmitted(false);
+                    setSubmitResult(null);
                     setFormData({
                       name: '',
                       businessName: '',
@@ -208,9 +252,15 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                   </p>
                 )}
 
-                <button type="submit" className="primary-btn contact-form__submit">
+                <button
+                  type="submit"
+                  className="primary-btn contact-form__submit"
+                  disabled={isSubmitting}
+                >
                   <Send size={16} aria-hidden="true" />
-                  <span>Submit Enquiry</span>
+                  <span>
+                    {isSubmitting ? 'Sending Enquiry...' : 'Submit Enquiry'}
+                  </span>
                 </button>
               </form>
             )}

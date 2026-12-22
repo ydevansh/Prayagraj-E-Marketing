@@ -83,6 +83,12 @@
   padding-block: 0.95rem;
 }
 
+.contact-form__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .contact-page__success {
   text-align: center;
   padding: 2rem 1rem;

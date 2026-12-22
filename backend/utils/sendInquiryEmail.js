@@ -28,7 +28,8 @@ export function buildInquiryEmailContent(inquiry) {
   const serviceName = inquiry.service?.trim() || 'General Consultation';
   const businessName = inquiry.businessName?.trim() || 'Not specified';
   const clientEmail = inquiry.email?.trim() || '';
-  const messageText = inquiry.message?.trim() || 'No additional project details provided.';
+  const messageText =
+    inquiry.message?.trim() || 'No additional project details provided.';
   const submittedAt = formatIstTimestamp(inquiry.createdAt);
   const waDigits = sanitizePhoneDigits(inquiry.phone);
   const whatsappLink = waDigits ? `https://wa.me/${waDigits}` : '';
@@ -150,8 +151,9 @@ export function buildInquiryEmailContent(inquiry) {
 }
 
 function buildClientConfirmationEmail(inquiry) {
-  const serviceName = inquiry.service?.trim() || 'your digital marketing enquiry';
-  const subject = `We received your enquiry | Prayagraj E-Marketing`;
+  const serviceName =
+    inquiry.service?.trim() || 'your digital marketing enquiry';
+  const subject = 'We received your enquiry | Prayagraj E-Marketing';
   const text = [
     `Hi ${inquiry.name},`,
     '',
@@ -193,8 +195,87 @@ function buildClientConfirmationEmail(inquiry) {
   return { subject, text, html };
 }
 
+async function sendViaFormSubmit(inquiry, receiverEmail) {
+  const clientOrigin = (
+    process.env.CLIENT_URL?.trim() || 'http://localhost:5173'
+  ).replace(/\/$/, '');
+  const serviceName = inquiry.service?.trim() || 'General Consultation';
+  const submittedAt = formatIstTimestamp(inquiry.createdAt);
+
+  const payload = {
+    'Client Name': inquiry.name,
+    'Business / Brand': inquiry.businessName?.trim() || 'Not specified',
+    'Phone / WhatsApp': inquiry.phone,
+    'Client Email': inquiry.email?.trim() || 'Not provided',
+    'Service / Package': serviceName,
+    'Submitted At (IST)': submittedAt,
+    'Project Message':
+      inquiry.message?.trim() || 'No additional project details provided.',
+    _subject: `New Client Enquiry: ${serviceName} — ${inquiry.name} | Prayagraj E-Marketing`,
+    _template: 'table',
+  };
+
+  if (inquiry.email?.trim()) {
+    payload._replyto = inquiry.email.trim();
+  }
+
+  try {
+    const response = await fetch(
+      `https://formsubmit.co/ajax/${encodeURIComponent(receiverEmail)}`,
+      {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Origin: clientOrigin,
+          Referer: `${clientOrigin}/`,
+        },
+        body: JSON.stringify(payload),
+      }
+    );
+
+    const data = await response.json().catch(() => ({}));
+    const isSuccess = data.success === true || data.success === 'true';
+
+    if (response.ok && isSuccess) {
+      return {
+        sent: true,
+        status: 'sent',
+        provider: 'formsubmit',
+        recipient: receiverEmail,
+      };
+    }
+
+    const msg = String(data.message || '');
+    if (/activation/i.test(msg)) {
+      return {
+        sent: false,
+        status: 'pending-activation',
+        provider: 'formsubmit',
+        reason: msg,
+      };
+    }
+
+    return {
+      sent: false,
+      status: 'failed',
+      provider: 'formsubmit',
+      reason: msg || `FormSubmit returned HTTP ${response.status}`,
+    };
+  } catch (error) {
+    return {
+      sent: false,
+      status: 'failed',
+      provider: 'formsubmit',
+      reason: error.message,
+    };
+  }
+}
+
 /**
  * Sends a structured client enquiry notification email to ENQUIRY_RECEIVER_EMAIL.
+ * Priority 1: Gmail/SMTP via Nodemailer when EMAIL_USER & EMAIL_PASS are set.
+ * Priority 2: FormSubmit AJAX fallback when SMTP credentials are not configured.
  */
 export async function sendInquiryEmail(inquiry) {
   const emailHost = process.env.EMAIL_HOST?.trim() || 'smtp.gmail.com';
@@ -205,11 +286,7 @@ export async function sendInquiryEmail(inquiry) {
     process.env.ENQUIRY_RECEIVER_EMAIL?.trim() || 'ydevanshhh@gmail.com';
 
   if (!emailUser || !emailPass) {
-    return {
-      sent: false,
-      status: 'pending-config',
-      reason: 'EMAIL_USER or EMAIL_PASS is not configured in backend/.env',
-    };
+    return sendViaFormSubmit(inquiry, receiverEmail);
   }
 
   const transporter = nodemailer.createTransport({
@@ -234,7 +311,6 @@ export async function sendInquiryEmail(inquiry) {
       html,
     });
 
-    // Optional polite auto-acknowledgement to the client if they supplied an email
     if (inquiry.email?.trim()) {
       try {
         const ack = buildClientConfirmationEmail(inquiry);
@@ -254,6 +330,7 @@ export async function sendInquiryEmail(inquiry) {
     return {
       sent: true,
       status: 'sent',
+      provider: 'nodemailer',
       messageId: info.messageId,
       recipient: receiverEmail,
     };
@@ -261,6 +338,7 @@ export async function sendInquiryEmail(inquiry) {
     return {
       sent: false,
       status: 'failed',
+      provider: 'nodemailer',
       reason: error.message,
     };
   }

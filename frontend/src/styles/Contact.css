@@ -78,6 +78,13 @@
   font-weight: var(--fw-medium);
 }
 
+.contact-form__field-error {
+  color: #B91C1C;
+  font-size: 0.8125rem;
+  font-weight: var(--fw-medium);
+  margin-top: 0.15rem;
+}
+
 .contact-form__submit {
   width: 100%;
   padding-block: 0.95rem;

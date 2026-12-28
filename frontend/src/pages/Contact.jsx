@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useForm, ValidationError } from '@formspree/react';
 import {
   CheckCircle2,
   Mail,
@@ -11,8 +12,10 @@ import {
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { coreServices } from '../data/servicesData';
-import { submitInquiry } from '../api/inquiryApi';
 import '../styles/Contact.css';
+
+const FORMSPREE_FORM_ID =
+  import.meta.env.VITE_FORMSPREE_ID?.trim() || 'moewreao';
 
 function ContactContent({ initialService, initialIndustry, intent }) {
   const [formData, setFormData] = useState({
@@ -26,13 +29,15 @@ function ContactContent({ initialService, initialIndustry, intent }) {
       : '',
   });
   const [errorMsg, setErrorMsg] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitResult, setSubmitResult] = useState(null);
+  const [submittedName, setSubmittedName] = useState('');
+  const [formspreeState, submitToFormspree, resetFormspree] =
+    useForm(FORMSPREE_FORM_ID);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (errorMsg) setErrorMsg('');
+    if (formspreeState.errors) resetFormspree();
   };
 
   const handleSubmit = async (event) => {
@@ -41,9 +46,16 @@ function ContactContent({ initialService, initialIndustry, intent }) {
     const trimmedName = formData.name.trim();
     const trimmedPhone = formData.phone.trim();
     const trimmedEmail = formData.email.trim();
+    const trimmedBusiness = formData.businessName.trim();
+    const trimmedMessage = formData.message.trim();
 
     if (!trimmedName || !trimmedPhone) {
       setErrorMsg('Please enter your name and phone or WhatsApp number.');
+      return;
+    }
+
+    if (trimmedPhone.replace(/\D/g, '').length < 7) {
+      setErrorMsg('Please enter a valid phone or WhatsApp number.');
       return;
     }
 
@@ -52,35 +64,27 @@ function ContactContent({ initialService, initialIndustry, intent }) {
       return;
     }
 
-    setErrorMsg('');
-    setIsSubmitting(true);
+    const selectedService = formData.service || 'General Consultation';
+    const submissionData = {
+      name: trimmedName,
+      phone: trimmedPhone,
+      service: selectedService,
+      message:
+        trimmedMessage || 'No additional project details provided.',
+      source: intent ? `website-${intent}` : 'website-contact-form',
+      _subject: `New Client Enquiry: ${selectedService} — ${trimmedName} | Prayagraj E-Marketing`,
+    };
 
-    try {
-      const response = await submitInquiry({
-        name: trimmedName,
-        businessName: formData.businessName.trim(),
-        phone: trimmedPhone,
-        email: trimmedEmail,
-        service: formData.service || 'General Consultation',
-        message: formData.message.trim(),
-        source: intent ? `website-${intent}` : 'website-contact-form',
-      });
-
-      setSubmitResult({
-        name: trimmedName,
-        message:
-          response.message ||
-          'Thank you! Your enquiry has been submitted successfully.',
-        emailStatus: response.data?.emailStatus || 'sent',
-      });
-    } catch (error) {
-      const serverMessage =
-        error.response?.data?.message ||
-        'Could not send your enquiry right now. Please make sure the backend server is running and try again.';
-      setErrorMsg(serverMessage);
-    } finally {
-      setIsSubmitting(false);
+    if (trimmedBusiness) {
+      submissionData.businessName = trimmedBusiness;
     }
+    if (trimmedEmail) {
+      submissionData.email = trimmedEmail;
+    }
+
+    setErrorMsg('');
+    setSubmittedName(trimmedName);
+    await submitToFormspree(submissionData);
   };
 
   const whatsappEntry = siteConfig.socials.find((s) => s.id === 'whatsapp');
@@ -110,26 +114,24 @@ function ContactContent({ initialService, initialIndustry, intent }) {
 
         <div className="contact-page__grid">
           <div className="card contact-page__form-card">
-            {submitResult ? (
+            {formspreeState.succeeded ? (
               <div className="contact-page__success fadeIn" role="status">
                 <span className="contact-page__success-icon" aria-hidden="true">
                   <CheckCircle2 size={28} />
                 </span>
-                <h2>
-                  {submitResult.emailStatus === 'sent' ||
-                  submitResult.emailStatus === 'queued'
-                    ? 'Enquiry Submitted Successfully!'
-                    : 'Enquiry Saved'}
-                </h2>
+                <h2>Enquiry Submitted Successfully!</h2>
                 <p>
-                  Thank you, <strong>{submitResult.name}</strong>.{' '}
-                  {submitResult.message}
+                  Thank you, <strong>{submittedName || formData.name}</strong>.
+                  Your enquiry has been received by our team and we will get in
+                  touch with you shortly.
                 </p>
                 <button
                   type="button"
                   className="secondary-btn"
                   onClick={() => {
-                    setSubmitResult(null);
+                    resetFormspree();
+                    setSubmittedName('');
+                    setErrorMsg('');
                     setFormData({
                       name: '',
                       businessName: '',
@@ -156,6 +158,12 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                       onChange={handleChange}
                       placeholder="Enter your full name"
                       required
+                    />
+                    <ValidationError
+                      prefix="Name"
+                      field="name"
+                      errors={formspreeState.errors}
+                      className="contact-form__field-error"
                     />
                   </div>
 
@@ -184,6 +192,12 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                       placeholder="+91 00000 00000"
                       required
                     />
+                    <ValidationError
+                      prefix="Phone"
+                      field="phone"
+                      errors={formspreeState.errors}
+                      className="contact-form__field-error"
+                    />
                   </div>
 
                   <div className="contact-form__field">
@@ -195,6 +209,12 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="you@company.com"
+                    />
+                    <ValidationError
+                      prefix="Email"
+                      field="email"
+                      errors={formspreeState.errors}
+                      className="contact-form__field-error"
                     />
                   </div>
                 </div>
@@ -245,6 +265,12 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                     onChange={handleChange}
                     placeholder="Share what you want to promote, target audience, or website requirements..."
                   />
+                  <ValidationError
+                    prefix="Message"
+                    field="message"
+                    errors={formspreeState.errors}
+                    className="contact-form__field-error"
+                  />
                 </div>
 
                 {errorMsg && (
@@ -253,14 +279,22 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                   </p>
                 )}
 
+                <ValidationError
+                  errors={formspreeState.errors}
+                  className="contact-form__error"
+                  role="alert"
+                />
+
                 <button
                   type="submit"
                   className="primary-btn contact-form__submit"
-                  disabled={isSubmitting}
+                  disabled={formspreeState.submitting}
                 >
                   <Send size={16} aria-hidden="true" />
                   <span>
-                    {isSubmitting ? 'Sending Enquiry...' : 'Submit Enquiry'}
+                    {formspreeState.submitting
+                      ? 'Sending Enquiry...'
+                      : 'Submit Enquiry'}
                   </span>
                 </button>
               </form>

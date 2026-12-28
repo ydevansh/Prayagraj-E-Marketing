@@ -88,6 +88,30 @@
   animation-delay: 0.12s;
 }
 
+.hero__whatsapp-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    filter var(--transition-fast);
+}
+
+.hero__whatsapp-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(16, 185, 129, 0.34);
+  filter: brightness(1.04);
+}
+
 .hero__cta-btn {
   padding: 0.98rem 1.8rem;
 }
@@ -100,7 +124,7 @@
   transform: translateX(2px);
 }
 
-/* Quick WhatsApp & Agency Note */
+/* Quick Consultation & Email Strip */
 .hero__quick-enquiry {
   display: flex;
   align-items: center;
@@ -111,15 +135,26 @@
   animation-delay: 0.16s;
 }
 
-.hero__whatsapp-link {
+.hero__consultation-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   font-weight: var(--fw-semibold);
-  color: #047857;
+  color: var(--color-primary-dark);
 }
 
-.hero__whatsapp-link:hover {
+.hero__consultation-link:hover {
+  text-decoration: underline;
+}
+
+.hero__email-link {
+  color: var(--color-text-secondary);
+  font-weight: var(--fw-medium);
+  transition: color var(--transition-fast);
+}
+
+.hero__email-link:hover {
+  color: var(--color-primary);
   text-decoration: underline;
 }
 

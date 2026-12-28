@@ -4,10 +4,11 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  MessageCircle,
   PhoneCall,
   Sparkles,
 } from 'lucide-react';
+import { getWhatsAppEnquiryUrl, siteConfig } from '../config/siteConfig';
+import { WhatsAppIcon } from '../components/SocialIcons';
 import { coreServices } from '../data/servicesData';
 import '../styles/ServiceDetails.css';
 
@@ -144,13 +145,15 @@ function ServiceDetails() {
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
 
-                <Link
-                  to={`/contact?service=${encodeURIComponent(service.title)}&intent=whatsapp`}
+                <a
+                  href={getWhatsAppEnquiryUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="service-details__whatsapp-btn"
                 >
-                  <MessageCircle size={16} aria-hidden="true" />
-                  <span>WhatsApp Enquiry</span>
-                </Link>
+                  <WhatsAppIcon size={16} />
+                  <span>{siteConfig.whatsappCta.label}</span>
+                </a>
               </div>
             </div>
 

@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { siteConfig } from '../config/siteConfig';
+import { getWhatsAppEnquiryUrl, siteConfig } from '../config/siteConfig';
+import { WhatsAppIcon } from './SocialIcons';
 import '../styles/Navbar.css';
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef(null);
   const toggleBtnRef = useRef(null);
+  const whatsappUrl = getWhatsAppEnquiryUrl();
 
   const closeMenu = () => setIsMenuOpen(false);
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
@@ -98,9 +100,20 @@ function Navbar() {
         </nav>
 
         <div className="navbar__actions">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="navbar__whatsapp"
+            aria-label="WhatsApp Enquiry with Prayagraj E-Marketing"
+          >
+            <WhatsAppIcon size={16} />
+            <span>{siteConfig.whatsappCta.shortLabel}</span>
+          </a>
+
           <Link to={siteConfig.cta.path} className="navbar__cta">
             <span>{siteConfig.cta.label}</span>
-            <ArrowRight size={16} aria-hidden="true" />
+            <ArrowRight size={15} aria-hidden="true" />
           </Link>
 
           <button
@@ -145,14 +158,27 @@ function Navbar() {
               ))}
             </ul>
 
-            <Link
-              to={siteConfig.cta.path}
-              className="navbar__mobile-cta"
-              onClick={closeMenu}
-            >
-              <span>{siteConfig.cta.label}</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div className="navbar__mobile-actions">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="navbar__mobile-whatsapp"
+                onClick={closeMenu}
+              >
+                <WhatsAppIcon size={17} />
+                <span>{siteConfig.whatsappCta.label}</span>
+              </a>
+
+              <Link
+                to={siteConfig.cta.path}
+                className="navbar__mobile-cta"
+                onClick={closeMenu}
+              >
+                <span>{siteConfig.cta.label}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </nav>
       )}

@@ -1,5 +1,8 @@
 // Central site configuration for Prayagraj E-Marketing.
-// Replace contact and social placeholders with real business details before launch.
+// Official business contact details and social channels used across the website.
+
+const DEFAULT_WHATSAPP_MESSAGE =
+  'Hello Prayagraj E-Marketing, I am interested in your digital marketing services. Please share more details.';
 
 export const siteConfig = {
   brand: {
@@ -10,36 +13,46 @@ export const siteConfig = {
       'Digital Marketing Agency helping businesses grow through Reels & Video Editing, Digital Ads, Websites, Social Media, and Branding.',
   },
   contact: {
-    // Placeholder values — replace with verified agency details
-    email: 'email@example.com',
-    phone: '+91 00000 00000',
+    email: 'prayagrajemarketing@gmail.com',
+    emailHref: 'mailto:prayagrajemarketing@gmail.com',
+    phone: '9214336868',
+    phoneHref: 'tel:+919214336868',
+    whatsappNumber: '9214336868',
+    whatsappBaseUrl: 'https://wa.me/919214336868',
+    whatsappMessage: DEFAULT_WHATSAPP_MESSAGE,
     location: 'Prayagraj, Uttar Pradesh',
-    whatsappPlaceholder: true,
   },
+  instagramAccounts: [
+    {
+      id: 'instagram-main',
+      label: 'Main Instagram',
+      handle: '@prayagrajemarketing',
+      roleLabel: 'Main Business Account',
+      url: 'https://www.instagram.com/prayagrajemarketing/',
+    },
+    {
+      id: 'instagram-news',
+      label: 'Prayagraj E-News Instagram',
+      handle: '@prayajraj_e_news',
+      roleLabel: 'Second Instagram Page',
+      url: 'https://www.instagram.com/prayajraj_e_news/',
+    },
+  ],
   socials: [
     {
-      id: 'facebook',
-      label: 'Facebook',
-      url: '#',
-      isPlaceholder: true,
-    },
-    {
-      id: 'instagram',
-      label: 'Instagram',
-      url: '#',
-      isPlaceholder: true,
-    },
-    {
-      id: 'linkedin',
-      label: 'LinkedIn',
-      url: '#',
-      isPlaceholder: true,
-    },
-    {
       id: 'whatsapp',
-      label: 'WhatsApp',
-      url: '#',
-      isPlaceholder: true,
+      label: 'WhatsApp Enquiry (9214336868)',
+      url: `https://wa.me/919214336868?text=${encodeURIComponent(DEFAULT_WHATSAPP_MESSAGE)}`,
+    },
+    {
+      id: 'instagram-main',
+      label: 'Main Instagram (@prayagrajemarketing)',
+      url: 'https://www.instagram.com/prayagrajemarketing/',
+    },
+    {
+      id: 'instagram-news',
+      label: 'Second Instagram (@prayajraj_e_news)',
+      url: 'https://www.instagram.com/prayajraj_e_news/',
     },
   ],
   navLinks: [
@@ -55,4 +68,13 @@ export const siteConfig = {
     label: 'Get a Quote',
     path: '/contact',
   },
+  whatsappCta: {
+    label: 'WhatsApp Enquiry',
+    shortLabel: 'WhatsApp',
+  },
 };
+
+export function getWhatsAppEnquiryUrl(customMessage) {
+  const message = customMessage || siteConfig.contact.whatsappMessage;
+  return `${siteConfig.contact.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
+}

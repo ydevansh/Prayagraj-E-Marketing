@@ -36,6 +36,15 @@
   white-space: nowrap;
 }
 
+.topbar__item--link {
+  transition: color var(--transition-fast);
+}
+
+.topbar__item--link:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
 .topbar__icon {
   color: var(--color-primary);
   flex-shrink: 0;
@@ -76,6 +85,17 @@
   border-color: var(--color-primary);
   color: #FFFFFF;
   transform: translateY(-1px);
+}
+
+.topbar__social-link--whatsapp {
+  color: #047857;
+  border-color: #A7F3D0;
+}
+
+.topbar__social-link--whatsapp:hover {
+  background-color: #10B981;
+  border-color: #10B981;
+  color: #FFFFFF;
 }
 
 /* Tablet (<= 768px) */

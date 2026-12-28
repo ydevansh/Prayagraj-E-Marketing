@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle, PhoneCall, Sparkles } from 'lucide-react';
+import { ArrowRight, PhoneCall, Sparkles } from 'lucide-react';
+import { getWhatsAppEnquiryUrl, siteConfig } from '../config/siteConfig';
+import { WhatsAppIcon } from './SocialIcons';
 import '../styles/CtaSection.css';
 
 function CtaSection() {
@@ -27,25 +29,27 @@ function CtaSection() {
             </p>
 
             <div className="cta-band__actions">
-              <Link to="/contact" className="cta-band__btn-primary">
+              <a
+                href={getWhatsAppEnquiryUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cta-band__btn-primary"
+              >
+                <WhatsAppIcon size={17} />
+                <span>{siteConfig.whatsappCta.label}</span>
+              </a>
+
+              <Link to="/contact" className="cta-band__btn-secondary">
                 <PhoneCall size={17} aria-hidden="true" />
                 <span>Get Free Consultation</span>
               </Link>
 
               <Link
                 to="/contact?intent=quote"
-                className="cta-band__btn-secondary"
+                className="cta-band__btn-ghost"
               >
                 <span>Request a Quote</span>
                 <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-
-              <Link
-                to="/contact?intent=whatsapp"
-                className="cta-band__btn-ghost"
-              >
-                <MessageCircle size={17} aria-hidden="true" />
-                <span>WhatsApp Enquiry</span>
               </Link>
             </div>
           </div>

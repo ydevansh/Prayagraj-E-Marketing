@@ -4,13 +4,14 @@ import {
   CheckCircle2,
   Globe,
   Megaphone,
-  MessageCircle,
   Palette,
   PhoneCall,
   Sparkles,
   TrendingUp,
   Video,
 } from 'lucide-react';
+import { getWhatsAppEnquiryUrl, siteConfig } from '../config/siteConfig';
+import { WhatsAppIcon } from './SocialIcons';
 import '../styles/HeroSection.css';
 
 const AGENCY_PILLARS = [
@@ -86,28 +87,36 @@ function HeroSection() {
           </p>
 
           <div className="hero__actions slideUp">
+            <a
+              href={getWhatsAppEnquiryUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero__whatsapp-primary hero__cta-btn"
+            >
+              <WhatsAppIcon size={18} />
+              <span>{siteConfig.whatsappCta.label}</span>
+            </a>
+
             <a href="#services" className="primary-btn hero__cta-btn">
               <span>Explore Our Services</span>
               <ArrowRight size={17} aria-hidden="true" />
             </a>
-
-            <Link to="/contact" className="secondary-btn hero__cta-btn">
-              <PhoneCall size={17} aria-hidden="true" />
-              <span>Get Free Consultation</span>
-            </Link>
           </div>
 
           <div className="hero__quick-enquiry slideUp">
-            <Link to="/contact?intent=whatsapp" className="hero__whatsapp-link">
-              <MessageCircle size={15} aria-hidden="true" />
-              <span>Quick WhatsApp Enquiry</span>
+            <Link to="/contact" className="hero__consultation-link">
+              <PhoneCall size={14} aria-hidden="true" />
+              <span>Get Free Consultation</span>
             </Link>
             <span className="hero__quick-sep" aria-hidden="true">
               •
             </span>
-            <span className="hero__quick-note">
-              Tailored packages for startups &amp; local businesses
-            </span>
+            <a
+              href={siteConfig.contact.emailHref}
+              className="hero__email-link"
+            >
+              {siteConfig.contact.email}
+            </a>
           </div>
 
           <ul className="hero__pillars slideUp" aria-label="Core agency focus">

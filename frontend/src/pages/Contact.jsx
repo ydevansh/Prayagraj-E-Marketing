@@ -5,12 +5,12 @@ import {
   CheckCircle2,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Send,
   Sparkles,
 } from 'lucide-react';
-import { siteConfig } from '../config/siteConfig';
+import { getWhatsAppEnquiryUrl, siteConfig } from '../config/siteConfig';
+import { InstagramIcon, WhatsAppIcon } from '../components/SocialIcons';
 import { coreServices } from '../data/servicesData';
 import '../styles/Contact.css';
 
@@ -87,7 +87,7 @@ function ContactContent({ initialService, initialIndustry, intent }) {
     await submitToFormspree(submissionData);
   };
 
-  const whatsappEntry = siteConfig.socials.find((s) => s.id === 'whatsapp');
+  const whatsappUrl = getWhatsAppEnquiryUrl();
 
   return (
     <section className="section contact-page" aria-labelledby="contact-heading">
@@ -189,7 +189,7 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                       type="tel"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+91 00000 00000"
+                      placeholder="Enter your phone or WhatsApp number"
                       required
                     />
                     <ValidationError
@@ -302,11 +302,32 @@ function ContactContent({ initialService, initialIndustry, intent }) {
           </div>
 
           <aside className="contact-page__aside">
+            <div className="card contact-whatsapp-card">
+              <div className="contact-whatsapp-card__head">
+                <WhatsAppIcon size={22} />
+                <h3>Primary WhatsApp Enquiry</h3>
+              </div>
+              <p>
+                Get quick replies for Reels editing, Meta Ads, social media
+                management, or website projects directly on WhatsApp (
+                <strong>{siteConfig.contact.phone}</strong>).
+              </p>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-whatsapp-card__btn"
+              >
+                <WhatsAppIcon size={18} />
+                <span>{siteConfig.whatsappCta.label}</span>
+              </a>
+            </div>
+
             <div className="card contact-info-card">
               <h2 className="contact-info-card__title">Agency Contact Details</h2>
               <p className="contact-info-card__note">
-                Placeholder details configured in{' '}
-                <code>src/config/siteConfig.js</code>.
+                Reach out to {siteConfig.brand.name} directly via email,
+                phone, or Instagram.
               </p>
 
               <ul className="contact-info-card__list">
@@ -316,7 +337,12 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                   </span>
                   <div>
                     <strong>Email</strong>
-                    <span>{siteConfig.contact.email}</span>
+                    <a
+                      href={siteConfig.contact.emailHref}
+                      className="contact-info-card__link"
+                    >
+                      {siteConfig.contact.email}
+                    </a>
                   </div>
                 </li>
                 <li>
@@ -324,8 +350,13 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                     <Phone size={17} aria-hidden="true" />
                   </span>
                   <div>
-                    <strong>Phone</strong>
-                    <span>{siteConfig.contact.phone}</span>
+                    <strong>Phone / WhatsApp</strong>
+                    <a
+                      href={siteConfig.contact.phoneHref}
+                      className="contact-info-card__link"
+                    >
+                      {siteConfig.contact.phone}
+                    </a>
                   </div>
                 </li>
                 <li>
@@ -338,40 +369,29 @@ function ContactContent({ initialService, initialIndustry, intent }) {
                   </div>
                 </li>
               </ul>
-            </div>
 
-            <div className="card contact-whatsapp-card">
-              <div className="contact-whatsapp-card__head">
-                <MessageCircle size={22} aria-hidden="true" />
-                <h3>Prefer WhatsApp Enquiry?</h3>
+              <div className="contact-info-card__socials">
+                <span className="contact-info-card__socials-title">
+                  Official Instagram Pages
+                </span>
+                <div className="contact-info-card__instagram-links">
+                  {siteConfig.instagramAccounts.map((account) => (
+                    <a
+                      key={account.id}
+                      href={account.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-info-card__instagram-item"
+                    >
+                      <InstagramIcon size={16} />
+                      <span>
+                        <strong>{account.handle}</strong>
+                        <small>{account.roleLabel}</small>
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
-              <p>
-                Configure your business WhatsApp number in{' '}
-                <code>siteConfig.js</code> to launch direct chat enquiries from
-                this button.
-              </p>
-              <a
-                href={whatsappEntry?.url || '#'}
-                onClick={(event) => {
-                  if (
-                    !whatsappEntry ||
-                    whatsappEntry.isPlaceholder ||
-                    whatsappEntry.url === '#'
-                  ) {
-                    event.preventDefault();
-                    setFormData((prev) => ({
-                      ...prev,
-                      message:
-                        prev.message ||
-                        'Requesting a WhatsApp callback / enquiry.',
-                    }));
-                  }
-                }}
-                className="contact-whatsapp-card__btn"
-              >
-                <MessageCircle size={17} aria-hidden="true" />
-                <span>WhatsApp Enquiry</span>
-              </a>
             </div>
           </aside>
         </div>

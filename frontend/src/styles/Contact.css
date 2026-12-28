@@ -174,10 +174,77 @@
   color: var(--color-text-secondary);
 }
 
-.contact-info-card__list span {
+.contact-info-card__list span,
+.contact-info-card__link {
   font-size: 0.9375rem;
   font-weight: var(--fw-semibold);
   color: var(--color-text);
+  word-break: break-word;
+}
+
+.contact-info-card__link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.contact-info-card__socials {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.contact-info-card__socials-title {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-text-secondary);
+  margin-bottom: 0.65rem;
+}
+
+.contact-info-card__instagram-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.contact-info-card__instagram-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.78rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-section);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.contact-info-card__instagram-item:hover {
+  border-color: #F044A7;
+  background-color: #FFF5FB;
+}
+
+.contact-info-card__instagram-item svg {
+  color: #E1306C;
+  flex-shrink: 0;
+}
+
+.contact-info-card__instagram-item span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.contact-info-card__instagram-item strong {
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.contact-info-card__instagram-item small {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
 }
 
 .contact-whatsapp-card {

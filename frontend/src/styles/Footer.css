@@ -48,7 +48,78 @@
   line-height: 1.65;
   color: #94A3B8;
   max-width: 36ch;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.2rem;
+}
+
+.footer__socials {
+  margin-bottom: 1.25rem;
+}
+
+.footer__socials-title {
+  font-size: 0.78rem;
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94A3B8;
+  margin-bottom: 0.65rem;
+}
+
+.footer__instagram-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 280px;
+}
+
+.footer__instagram-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.78rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #E2E8F0;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.footer__instagram-link:hover {
+  background-color: rgba(240, 68, 167, 0.14);
+  border-color: rgba(240, 68, 167, 0.45);
+  transform: translateY(-1px);
+}
+
+.footer__instagram-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-primary);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.footer__instagram-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.footer__instagram-role {
+  font-size: 0.72rem;
+  color: #94A3B8;
+}
+
+.footer__instagram-handle {
+  font-size: 0.85rem;
+  font-weight: var(--fw-semibold);
+  color: #FFFFFF;
 }
 
 .footer__cta-btn {
@@ -95,23 +166,39 @@
   flex-shrink: 0;
 }
 
+.footer__contact-link {
+  color: #E2E8F0;
+  word-break: break-word;
+  transition: color var(--transition-fast);
+}
+
+.footer__contact-link:hover {
+  color: #60A5FA;
+  text-decoration: underline;
+}
+
 .footer__whatsapp-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   margin-top: 1.25rem;
-  padding: 0.68rem 1.1rem;
+  padding: 0.74rem 1.2rem;
   border-radius: var(--radius-md);
-  background-color: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(16, 185, 129, 0.38);
-  color: #6EE7B7;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: #FFFFFF;
   font-size: 0.875rem;
   font-weight: var(--fw-semibold);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  box-shadow: 0 8px 18px rgba(16, 185, 129, 0.22);
+  transition: transform var(--transition-fast), filter var(--transition-fast);
 }
 
 .footer__whatsapp-btn:hover {
-  background-color: #10B981;
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.footer__whatsapp-btn svg {
   color: #FFFFFF;
 }
 

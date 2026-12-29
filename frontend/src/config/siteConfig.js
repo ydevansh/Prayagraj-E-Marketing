@@ -33,9 +33,9 @@ export const siteConfig = {
     {
       id: 'instagram-news',
       label: 'Prayagraj E-News Instagram',
-      handle: '@prayajraj_e_news',
+      handle: '@prayagraj_e_news',
       roleLabel: 'Second Instagram Page',
-      url: 'https://www.instagram.com/prayajraj_e_news/',
+      url: 'https://www.instagram.com/prayagraj_e_news/',
     },
   ],
   socials: [
@@ -51,8 +51,8 @@ export const siteConfig = {
     },
     {
       id: 'instagram-news',
-      label: 'Second Instagram (@prayajraj_e_news)',
-      url: 'https://www.instagram.com/prayajraj_e_news/',
+      label: 'Second Instagram (@prayagraj_e_news)',
+      url: 'https://www.instagram.com/prayagraj_e_news/',
     },
   ],
   navLinks: [

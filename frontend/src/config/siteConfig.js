@@ -15,9 +15,9 @@ export const siteConfig = {
   contact: {
     email: 'prayagrajemarketing@gmail.com',
     emailHref: 'mailto:prayagrajemarketing@gmail.com',
-    phone: '9214336868',
+    phone: '+91 9214336868',
     phoneHref: 'tel:+919214336868',
-    whatsappNumber: '9214336868',
+    whatsappNumber: '+91 9214336868',
     whatsappBaseUrl: 'https://wa.me/919214336868',
     whatsappMessage: DEFAULT_WHATSAPP_MESSAGE,
     location: 'Prayagraj, Uttar Pradesh',
@@ -41,7 +41,7 @@ export const siteConfig = {
   socials: [
     {
       id: 'whatsapp',
-      label: 'WhatsApp Enquiry (9214336868)',
+      label: 'WhatsApp Enquiry (+91 9214336868)',
       url: `https://wa.me/919214336868?text=${encodeURIComponent(DEFAULT_WHATSAPP_MESSAGE)}`,
     },
     {

@@ -7,6 +7,7 @@ import ServiceDetails from './pages/ServiceDetails';
 import PortfolioPage from './pages/PortfolioPage';
 import CaseStudyDetails from './pages/CaseStudyDetails';
 import PricingPage from './pages/PricingPage';
+import AboutPage from './pages/AboutPage';
 import BlogPage from './pages/BlogPage';
 import Contact from './pages/Contact';
 
@@ -55,16 +56,7 @@ function App() {
           <Route path="/portfolio/:slug" element={<CaseStudyDetails />} />
           <Route path="/case-studies/:slug" element={<CaseStudyDetails />} />
           <Route path="/pricing" element={<PricingPage />} />
-          <Route
-            path="/about"
-            element={
-              <RoutePlaceholder
-                title="About Prayagraj E-Marketing"
-                subtitle="We are a creative digital marketing agency helping local businesses and startups grow through Reels & video editing, paid ads, custom websites, social media management, and branding."
-                path="/about"
-              />
-            }
-          />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/contact" element={<Contact />} />
           <Route
